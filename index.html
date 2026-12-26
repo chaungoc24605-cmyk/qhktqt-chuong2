@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Học & Luyện Chương 2: Thương Mại Quốc Tế</title>
+  
+  <style>
+    :root {
+      --background: #f6f7fb;
+      --content: #ffffff;
+      --card: #ffffff;
+      --card-border: #e5e7eb;
+      --border: #d7dce3;
+      --foreground: #111827;
+      --muted-foreground: #526071;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #eef2f7;
+      --secondary-foreground: #1e293b;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #059669;
+      --chart-3: #d97706;
+      color-scheme: light;
+    }
+    html.dark {
+      --background: #0f172a;
+      --content: #131c31;
+      --card: #172033;
+      --card-border: #243047;
+      --border: #334155;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #60a5fa;
+      --primary-foreground: #0f172a;
+      --secondary: #1e293b;
+      --secondary-foreground: #e2e8f0;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --chart-1: #60a5fa;
+      --chart-2: #34d399;
+      --chart-3: #fbbf24;
+      color-scheme: dark;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ol, ul { margin: 0; }
+    button, input, select { font-family: inherit; color: inherit; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9em; padding: 1px 4px; border-radius: 4px; background: var(--secondary); }
+    table { border-collapse: collapse; width: 100%; }
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gap-1 { gap: 0.25rem; } .gap-1\.5 { gap: 0.375rem; } .gap-2 { gap: 0.5rem; } .gap-2\.5 { gap: 0.625rem; } .gap-3 { gap: 0.75rem; } .gap-4 { gap: 1rem; }
+    .space-y-0\.5 > :not(:first-child) { margin-top: 0.125rem; }
+    .space-y-1 > :not(:first-child) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not(:first-child) { margin-top: 0.375rem; }
+    .space-y-2 > :not(:first-child) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not(:first-child) { margin-top: 0.625rem; }
+    .space-y-3 > :not(:first-child) { margin-top: 0.75rem; }
+    .space-y-4 > :not(:first-child) { margin-top: 1rem; }
+    .space-y-5 > :not(:first-child) { margin-top: 1.25rem; }
+    .sticky { position: sticky; } .top-0 { top: 0; } .z-30 { z-index: 30; }
+    .backdrop-blur { backdrop-filter: blur(8px); }
+    .max-w-2xl { max-width: 42rem; } .max-w-6xl { max-width: 72rem; } .mx-auto { margin-left: auto; margin-right: auto; }
+    .min-w-0 { min-width: 0; } .min-w-\[220px\] { min-width: 220px; } .min-w-\[340px\] { min-width: 340px; } .min-w-\[420px\] { min-width: 420px; } .min-w-\[680px\] { min-width: 680px; }
+    .w-full { width: 100%; } .w-2\.5 { width: 0.625rem; } .h-2\.5 { height: 0.625rem; } .h-auto { height: auto; }
+    .m-0 { margin: 0; } .mb-1 { margin-bottom: 0.25rem; } .mt-0\.5 { margin-top: 0.125rem; } .mr-1\.5 { margin-right: 0.375rem; }
+    .p-0 { padding: 0; } .p-2 { padding: 0.5rem; } .p-2\.5 { padding: 0.625rem; } .p-3 { padding: 0.75rem; } .p-3\.5 { padding: 0.875rem; } .p-4 { padding: 1rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; } .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; } .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; } .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; } .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; } .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; } .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .pt-2 { padding-top: 0.5rem; } .pt-3 { padding-top: 0.75rem; } .pb-1 { padding-bottom: 0.25rem; } .pb-2 { padding-bottom: 0.5rem; } .pb-4 { padding-bottom: 1rem; } .pb-16 { padding-bottom: 4rem; }
+    .pl-3 { padding-left: 0.75rem; } .pl-4 { padding-left: 1rem; } .pl-5 { padding-left: 1.25rem; } .pr-3 { padding-right: 0.75rem; }
+    .\!px-2 { padding-left: 0.5rem !important; padding-right: 0.5rem !important; }
+    .\!px-2\.5 { padding-left: 0.625rem !important; padding-right: 0.625rem !important; }
+    .\!px-3 { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
+    .\!py-1 { padding-top: 0.25rem !important; padding-bottom: 0.25rem !important; }
+    .\!py-1\.5 { padding-top: 0.375rem !important; padding-bottom: 0.375rem !important; }
+    .\!text-xs { font-size: 0.75rem !important; line-height: 1rem !important; }
+    .text-xs { font-size: 0.75rem; line-height: 1.1rem; } .text-sm { font-size: 0.875rem; line-height: 1.35rem; } .text-base { font-size: 1rem; line-height: 1.5rem; } .text-lg { font-size: 1.125rem; line-height: 1.6rem; } .text-\[11px\] { font-size: 11px; }
+    .font-normal { font-weight: 400; } .font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; }
+    .tracking-tight { letter-spacing: -0.02em; } .tracking-wide { letter-spacing: 0.04em; } .uppercase { text-transform: uppercase; }
+    .leading-relaxed { line-height: 1.625; } .text-left { text-align: left; } .text-center { text-align: center; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .whitespace-nowrap { white-space: nowrap; }
+    .overflow-hidden { overflow: hidden; } .overflow-x-auto { overflow-x: auto; }
+    .rounded { border-radius: 0.25rem; } .rounded-sm { border-radius: 0.125rem; } .rounded-lg { border-radius: 0.5rem; }
+    .border { border: 1px solid var(--border); } .border-t { border-top: 1px solid var(--border); } .border-b { border-bottom: 1px solid var(--border); } .border-l-4 { border-left-width: 4px; border-left-style: solid; }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--card-border\)\] { border-color: var(--card-border); }
+    .border-\[var\(--success\)\] { border-color: var(--success); }
+    .border-\[var\(--error\)\] { border-color: var(--error); }
+    .divide-y > :not(:first-child) { border-top: 1px solid var(--card-border); }
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--background\)\]\/95 { background-color: color-mix(in srgb, var(--background) 92%, transparent); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--content\)\] { background-color: var(--content); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--success\)\] { color: var(--success); }
+    .text-\[var\(--warning\)\] { color: var(--warning); }
+    .text-\[var\(--error\)\] { color: var(--error); }
+    .text-\[var\(--border\)\] { color: var(--border); }
+    .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+    .cursor-pointer { cursor: pointer; }
+    .list-disc { list-style-type: disc; } .list-decimal { list-style-type: decimal; }
+    .transition { transition: all 0.15s ease; }
+    @media (min-width: 640px) {
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:p-5 { padding: 1.25rem; } .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; } .sm\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.35rem; } .sm\:text-base { font-size: 1rem; line-height: 1.5rem; } .sm\:text-lg { font-size: 1.125rem; line-height: 1.6rem; }
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+    }
+  </style>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .tab-btn {
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .sub-pill.active {
+      background-color: var(--secondary);
+      color: var(--foreground);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .soft-box {
+      background-color: var(--content);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background-color: var(--secondary);
+      color: var(--secondary-foreground);
+    }
+    .badge-ok {
+      border-color: var(--success);
+      color: var(--success);
+      background-color: color-mix(in srgb, var(--success) 12%, transparent);
+    }
+    .badge-warn {
+      border-color: var(--warning);
+      color: var(--warning);
+      background-color: color-mix(in srgb, var(--warning) 12%, transparent);
+    }
+    .badge-err {
+      border-color: var(--error);
+      color: var(--error);
+      background-color: color-mix(in srgb, var(--error) 12%, transparent);
+    }
+    .badge-pri {
+      border-color: var(--primary);
+      color: var(--primary);
+      background-color: color-mix(in srgb, var(--primary) 12%, transparent);
+    }
+    .input-field {
+      background-color: var(--background);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .input-field:focus {
+      border-color: var(--primary);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.08s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--secondary-foreground);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--primary); }
+    details > summary {
+      cursor: pointer;
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .chev { transform: rotate(180deg); }
+    .chev { transition: transform 0.2s ease; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .scrollbar-thin::-webkit-scrollbar { height: 5px; width: 5px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    input[type="range"] { accent-color: var(--primary); }
+    @media (max-width: 640px) {
+      .hide-xs { display: none; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 pt-3 pb-2 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="badge badge-pri">QHKTQT • Chương 2</span>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Thương mại Quốc tế — Học Hiểu &amp; Thực Chiến</h1>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5 hide-xs">Bám sát 117 slide bài giảng (ThS. Hoàng Ngọc Bích – HVNG) • Có bộ sinh bài tập vô hạn</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <div class="soft-box px-2.5 py-1 flex items-center gap-2 tabular">
+            <span class="text-[var(--muted-foreground)]">Tiến độ:</span>
+            <span id="stat-correct" class="font-bold text-[var(--success)]">0 đúng</span>
+            <span class="text-[var(--border)]">|</span>
+            <span id="stat-done" class="font-bold text-[var(--primary)]">0 bài</span>
+          </div>
+          <button id="theme-toggle" onclick="toggleTheme()" class="btn btn-secondary !py-1 !px-2 !text-xs" title="Đổi giao diện Sáng / Tối">🌙</button>
+          <button onclick="resetProgress()" class="btn btn-secondary !py-1 !px-2 !text-xs" title="Xóa tiến độ đã lưu">↺</button>
+        </div>
+      </div>
+
+      <!-- Main Tabs -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto scrollbar-thin pb-1" role="tablist">
+        <button class="tab-btn active btn !py-1.5 !px-3 !text-xs bg-[var(--card)]" data-tab="roadmap" onclick="switchTab('roadmap')">🗺️ Lộ trình &amp; Bảng nhớ</button>
+        <button class="tab-btn btn !py-1.5 !px-3 !text-xs bg-[var(--card)]" data-tab="theory" onclick="switchTab('theory')">📘 Lý thuyết 5 phần</button>
+        <button class="tab-btn btn !py-1.5 !px-3 !text-xs bg-[var(--card)]" data-tab="lab" onclick="switchTab('lab')">📈 Mô phỏng Đồ thị</button>
+        <button class="tab-btn btn !py-1.5 !px-3 !text-xs bg-[var(--card)]" data-tab="calc" onclick="switchTab('calc')">🧮 Bài tập Tính toán (∞)</button>
+        <button class="tab-btn btn !py-1.5 !px-3 !text-xs bg-[var(--card)]" data-tab="cases" onclick="switchTab('cases')">🧩 Tình huống &amp; Phân loại</button>
+        <button class="tab-btn btn !py-1.5 !px-3 !text-xs bg-[var(--card)]" data-tab="quiz" onclick="switchTab('quiz')">🎯 Trắc nghiệm (40 câu)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-16 space-y-5">
+
+    <!-- ==================== TAB 1: ROADMAP ==================== -->
+    <section id="tab-roadmap" class="tab-panel space-y-5">
+      <div class="card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1 max-w-2xl">
+            <h2 class="text-base sm:text-lg font-bold">Mất gốc chương 2? Học đúng 4 bước này là làm được hết bài thi!</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">Chương 2 dài 117 slide nên rất dễ choáng, nhưng thực chất chỉ xoay quanh <strong>3 mảng bài tập cốt lõi</strong>: (1) Tìm lợi thế &amp; lợi ích trao đổi, (2) Đọc/tính đồ thị thuế quan nước nhỏ, (3) Phân biệt các công cụ phi thuế quan &amp; phòng vệ thương mại.</p>
+          </div>
+          <button onclick="switchTab('calc')" class="btn btn-primary">Bắt đầu luyện bài tập →</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+          <div class="soft-box p-3 space-y-1.5 cursor-pointer hover:border-[var(--primary)]" onclick="switchTab('theory')">
+            <div class="flex items-center justify-between"><span class="badge badge-pri">Bước 1 • 15 phút</span><span class="text-xs">📘</span></div>
+            <div class="font-bold text-sm">Nắm khung 5 học thuyết</div>
+            <p class="text-xs text-[var(--muted-foreground)]">Hiểu vì sao từ Trọng thương → Smith → Ricardo → Haberler → H-O. Nhớ mỗi ông trả lời 3 câu: Cơ sở? Mô thức? Lợi ích?</p>
+          </div>
+          <div class="soft-box p-3 space-y-1.5 cursor-pointer hover:border-[var(--primary)]" onclick="switchTab('calc')">
+            <div class="flex items-center justify-between"><span class="badge badge-ok">Bước 2 • 25 phút</span><span class="text-xs">🧮</span></div>
+            <div class="font-bold text-sm">Chặt đẹp bài tính bảng &amp; PPF</div>
+            <p class="text-xs text-[var(--muted-foreground)]">Luyện phân biệt đề cho <strong>năng suất (sp/giờ)</strong> hay <strong>chi phí (giờ/sp)</strong> — bẫy số 1 phòng thi! Rồi luyện sinh bài ngẫu nhiên.</p>
+          </div>
+          <div class="soft-box p-3 space-y-1.5 cursor-pointer hover:border-[var(--primary)]" onclick="switchTab('lab')">
+            <div class="flex items-center justify-between"><span class="badge badge-warn">Bước 3 • 20 phút</span><span class="text-xs">📈</span></div>
+            <div class="font-bold text-sm">Thuộc lòng đồ thị thuế quan</div>
+            <p class="text-xs text-[var(--muted-foreground)]">Kéo thanh trượt thuế <code>t</code> để nhớ 4 vùng <code>a, b, c, d</code>: Ai lợi? Ai thiệt? Vì sao nước nhỏ bị mất không <code>-(b+d)</code>?</p>
+          </div>
+          <div class="soft-box p-3 space-y-1.5 cursor-pointer hover:border-[var(--primary)]" onclick="switchTab('cases')">
+            <div class="flex items-center justify-between"><span class="badge badge-err">Bước 4 • 20 phút</span><span class="text-xs">🧩</span></div>
+            <div class="font-bold text-sm">Phân loại tình huống &amp; thi thử</div>
+            <p class="text-xs text-[var(--muted-foreground)]">Luyện GATS Mode 1–4, TBT vs SPS, 3 biện pháp phòng vệ TM (2% / 1% / đột biến) rồi làm đề trắc nghiệm 40 câu.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cheat sheet table -->
+      <div class="card p-4 sm:p-5 space-y-3">
+        <h3 class="font-bold text-base">Bảng So Sánh Siêu Nhanh 5 Học Thuyết Thương Mại Quốc Tế</h3>
+        <div class="overflow-x-auto scrollbar-thin">
+          <table class="w-full text-xs sm:text-sm border-collapse min-w-[680px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-semibold">Học thuyết</th>
+                <th class="py-2 px-3 font-semibold">Cơ sở TMQT</th>
+                <th class="py-2 px-3 font-semibold">Mô thức (Ai XK/NK gì?)</th>
+                <th class="py-2 px-3 font-semibold">Lợi ích</th>
+                <th class="py-2 pl-3 font-semibold">Hạn chế / Điểm cần nhớ</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border)]">
+              <tr>
+                <td class="py-2.5 pr-3 font-semibold">2.1 Trọng thương<br><span class="text-xs font-normal text-[var(--muted-foreground)]">TK 17–18 • T. Mun</span></td>
+                <td class="py-2.5 px-3">Không giải thích rõ; coi vàng bạc là sự giàu có duy nhất</td>
+                <td class="py-2.5 px-3">Khuyến khích XK, hạn chế/cấm NK (Nhà nước can thiệp)</td>
+                <td class="py-2.5 px-3"><span class="badge badge-err">Tổng = 0</span> 1 nước lợi, nước kia thiệt</td>
+                <td class="py-2.5 pl-3 text-[var(--muted-foreground)]">Nhìn tiền là tất cả; TM không tự nguyện; không nói được mô thức TM.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-semibold">2.2 Lợi thế tuyệt đối<br><span class="text-xs font-normal text-[var(--muted-foreground)]">1776 • A. Smith</span></td>
+                <td class="py-2.5 px-3">Chênh lệch tuyệt đối về năng suất (hoặc chi phí lao động)</td>
+                <td class="py-2.5 px-3">CMH <strong>hoàn toàn</strong> &amp; XK sp có LTTĐ, NK sp kém hiệu quả hơn</td>
+                <td class="py-2.5 px-3"><span class="badge badge-ok">Cùng có lợi</span> Tổng SL thế giới tăng</td>
+                <td class="py-2.5 pl-3 text-[var(--muted-foreground)]">Bó tay khi 1 nước giỏi (hoặc kém) cả 2 mặt hàng!</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-semibold">2.3 Lợi thế so sánh<br><span class="text-xs font-normal text-[var(--muted-foreground)]">1817 • D. Ricardo</span></td>
+                <td class="py-2.5 px-3">Chênh lệch <strong>tương đối</strong> về năng suất lao động</td>
+                <td class="py-2.5 px-3">CMH <strong>hoàn toàn</strong> &amp; XK sp có LTSS lớn nhất (hoặc bất lợi nhỏ nhất)</td>
+                <td class="py-2.5 px-3"><span class="badge badge-ok">Cùng có lợi</span> (kể cả nước kém cả 2 sp)</td>
+                <td class="py-2.5 pl-3 text-[var(--muted-foreground)]">Vẫn giả định LĐ là YTSX duy nhất, chưa giải thích nguồn gốc khác biệt.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-semibold">2.4 Chi phí cơ hội<br><span class="text-xs font-normal text-[var(--muted-foreground)]">1936 • G. Haberler</span></td>
+                <td class="py-2.5 px-3">Chênh lệch <strong>chi phí cơ hội</strong> (CPCH cố định → PPF thẳng)</td>
+                <td class="py-2.5 px-3">XK sp có <strong>CPCH thấp hơn</strong>, NK sp có CPCH cao hơn</td>
+                <td class="py-2.5 px-3"><span class="badge badge-ok">Tiêu dùng ngoài PPF</span></td>
+                <td class="py-2.5 pl-3 text-[var(--muted-foreground)]">Loại bỏ giả định "LĐ là YTSX duy nhất"; giải thích bằng PPF.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-semibold">2.5 Heckscher–Ohlin<br><span class="text-xs font-normal text-[var(--muted-foreground)]">Hiện đại • H–O</span></td>
+                <td class="py-2.5 px-3">Mức độ <strong>dồi dào tương đối</strong> của YTSX (L, K) &amp; tính <strong>thâm dụng</strong></td>
+                <td class="py-2.5 px-3">CMH <strong>không hoàn toàn</strong>; XK hàng thâm dụng yếu tố dồi dào</td>
+                <td class="py-2.5 px-3"><span class="badge badge-ok">CIC cao hơn</span> (định lý H–O–S)</td>
+                <td class="py-2.5 pl-3 text-[var(--muted-foreground)]">Yếu tố dồi dào ĐƯỢC LỢI, yếu tố khan hiếm CHỊU THIỆT khi mở cửa!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Quick Formula Card -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card p-4 space-y-2.5">
+          <h3 class="font-bold text-sm flex items-center gap-2">🔑 Sổ tay Công thức Tính toán</h3>
+          <div class="space-y-2 text-xs sm:text-sm">
+            <div class="soft-box p-2.5">
+              <div class="font-semibold text-[var(--primary)]">1. Quy tắc ĐỌC ĐỀ (tránh sai ngớ ngẩn!)</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">
+                • <strong>Năng suất</strong> (kg/giờ, mét/giờ, sp/giờ): số <strong>LỚN hơn</strong> = giỏi hơn.<br>
+                • <strong>Chi phí</strong> (giờ/kg, giờ/sp): số <strong>NHỎ hơn</strong> = giỏi hơn.
+              </div>
+            </div>
+            <div class="soft-box p-2.5">
+              <div class="font-semibold text-[var(--primary)]">2. Chi phí cơ hội &amp; Tỷ lệ trao đổi có lợi</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular">
+                • Nếu có Năng suất <code>aX, aY</code>: <strong>CPCH của 1X = aY / aX (đv Y)</strong><br>
+                • Nếu có Chi phí <code>cX, cY</code>: <strong>CPCH của 1X = cX / cY (đv Y)</strong><br>
+                • Khoảng tỷ lệ trao đổi cùng có lợi: <strong>min(CPCH_X) &lt; P_X/P_Y &lt; max(CPCH_X)</strong>
+              </div>
+            </div>
+            <div class="soft-box p-2.5">
+              <div class="font-semibold text-[var(--primary)]">3. Thuế quan nước nhỏ (giá tăng từ Pw → Pw + t)</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular">
+                • <code>a = ΔPS = ((S1 + S2) / 2) × t</code> (hình thang)<br>
+                • <code>b = ½ × (S2 − S1) × t</code> (tam giác lệch lạc sản xuất)<br>
+                • <code>c = ΔTR = (D2 − S2) × t = NK₂ × t</code> (thuế CP thu)<br>
+                • <code>d = ½ × (D1 − D2) × t</code> (tam giác lệch lạc tiêu dùng)<br>
+                • <code>ΔCS = −(a + b + c + d) = −((D1 + D2) / 2) × t</code><br>
+                • <code>WL (mất không xã hội) = −(b + d)</code>
+              </div>
+            </div>
+            <div class="soft-box p-2.5">
+              <div class="font-semibold text-[var(--primary)]">4. Thuế quan tương đương giá trị (AVE)</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular">
+                <code>AVE = (Thuế quan số lượng / Giá nhập khẩu) × 100%</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card p-4 space-y-2.5">
+          <h3 class="font-bold text-sm flex items-center gap-2">🚨 3 Ngưỡng Con Số "Đinh" Về Phòng Vệ Thương Mại</h3>
+          <div class="space-y-2 text-xs sm:text-sm">
+            <div class="soft-box p-2.5 border-l-4" style="border-left-color: var(--chart-1);">
+              <div class="font-semibold">Chống bán phá giá (Anti-dumping)</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Hành vi: DN nước ngoài bán thấp hơn giá trị thông thường (giá nội địa / chi phí SX / giá nước thứ 3 nếu phi KTTT).<br>ĐK: Biên độ phá giá <strong>≥ 2%</strong> + Thiệt hại đáng kể (hoặc đe dọa) + Quan hệ nhân quả.</div>
+            </div>
+            <div class="soft-box p-2.5 border-l-4" style="border-left-color: var(--chart-2);">
+              <div class="font-semibold">Chống trợ cấp (Countervailing)</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Hành vi: Chính phủ nước ngoài trợ cấp không công bằng cho DN.<br>ĐK: Biên độ trợ cấp <strong>≥ 1%</strong> + Thiệt hại đáng kể (hoặc đe dọa/ngăn cản hình thành ngành) + Quan hệ nhân quả.</div>
+            </div>
+            <div class="soft-box p-2.5 border-l-4" style="border-left-color: var(--chart-3);">
+              <div class="font-semibold">Tự vệ thương mại (Safeguard)</div>
+              <div class="text-xs text-[var(--muted-foreground)]"><strong>KHÔNG</strong> phải cạnh tranh không lành mạnh! Áp dụng với <strong>tất cả các nước</strong> (không phân biệt).<br>ĐK: NK <strong>tăng đột biến</strong> về số lượng + Thiệt hại <strong>nghiêm trọng</strong> (mức cao hơn!) + Quan hệ nhân quả.</div>
+            </div>
+            <div class="soft-box p-2.5 text-xs text-[var(--muted-foreground)]">
+              💡 <strong>Mẹo nhớ nhanh:</strong> <em>Phá giá → 2% (đáng kể) • Trợ cấp → 1% (đáng kể) • Tự vệ → Đột biến (nghiêm trọng, áp mọi nước)</em>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: THEORY ==================== -->
+    <section id="tab-theory" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">Lý thuyết Toàn Chương 2 — Giải Thích Bằng Tiếng Việt Đời Thường</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Bấm từng mục để mở/đóng. Đã cô đọng toàn bộ 117 slide, giữ nguyên thuật ngữ thi &amp; ví dụ của giảng viên.</p>
+        </div>
+        <div class="flex gap-1.5">
+          <button onclick="toggleAllTheory(true)" class="btn btn-secondary !py-1 !px-2.5 !text-xs">Mở hết</button>
+          <button onclick="toggleAllTheory(false)" class="btn btn-secondary !py-1 !px-2.5 !text-xs">Thu gọn</button>
+        </div>
+      </div>
+
+      <!-- Part 1 -->
+      <details class="card theory-item" open>
+        <summary class="p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="badge badge-pri">Phần 1</span>
+            <span class="font-bold text-sm sm:text-base">Tổng quan về TMQT &amp; 4 Phương thức TM Dịch vụ (Slide 1–10)</span>
+          </div>
+          <span class="chev text-[var(--muted-foreground)]">▾</span>
+        </summary>
+        <div class="px-4 pb-4 space-y-3 border-t border-[var(--card-border)] pt-3 text-sm">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="soft-box p-3 space-y-1">
+              <div class="font-bold text-xs uppercase tracking-wide text-[var(--primary)]">Khái niệm TMQT</div>
+              <p class="text-xs sm:text-sm">Là sự trao đổi hàng hóa và dịch vụ giữa các quốc gia (vượt qua biên giới quốc gia), thông qua hoạt động <strong>xuất khẩu</strong> và <strong>nhập khẩu</strong>. Là một bộ phận của TM thế giới &amp; hình thức quan hệ kinh tế quốc tế xuất hiện <strong>sớm nhất</strong>.</p>
+            </div>
+            <div class="soft-box p-3 space-y-1">
+              <div class="font-bold text-xs uppercase tracking-wide text-[var(--primary)]">Khác gì TM nội địa? (VD: Giày Thượng Đình)</div>
+              <p class="text-xs text-[var(--muted-foreground)]">Bán cho CLB HAGL (nội địa) vs bán cho Arsenal (quốc tế) khác ở: <strong>Không gian &amp; phạm vi</strong> (xuyên biên giới), <strong>Đơn vị tiền tệ</strong> (VNĐ vs ngoại tệ, rủi ro tỷ giá), <strong>Luật lệ &amp; thuế</strong> (hải quan, WTO, FTA), <strong>Rào cản ngôn ngữ/văn hóa</strong>, <strong>Độ cơ động yếu tố SX</strong> (khó di chuyển hơn trong nước).</p>
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="font-bold text-sm">4 Phương thức cung cấp Thương mại Dịch vụ (GATS) — Rất hay ra trắc nghiệm!</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+              <div class="soft-box p-2.5">
+                <span class="badge badge-pri mb-1">Mode 1</span>
+                <div class="font-bold">Cung cấp qua biên giới</div>
+                <p class="text-[var(--muted-foreground)] mt-0.5">Người bán &amp; mua KHÔNG đi đâu cả, chỉ <em>dịch vụ</em> bay qua biên giới. VD: Khóa học online, khám bệnh từ xa, tư vấn luật qua điện thoại.</p>
+              </div>
+              <div class="soft-box p-2.5">
+                <span class="badge badge-ok mb-1">Mode 2</span>
+                <div class="font-bold">Tiêu dùng ngoài lãnh thổ</div>
+                <p class="text-[var(--muted-foreground)] mt-0.5"><em>Người mua</em> sang nước người bán để dùng dịch vụ. VD: Du lịch, du học, khám chữa bệnh ở nước ngoài.</p>
+              </div>
+              <div class="soft-box p-2.5">
+                <span class="badge badge-warn mb-1">Mode 3</span>
+                <div class="font-bold">Hiện diện thương mại</div>
+                <p class="text-[var(--muted-foreground)] mt-0.5"><em>Công ty/tổ chức</em> mở chi nhánh/văn phòng ở nước ngoài. VD: Ngân hàng mở chi nhánh ở nước ngoài (FDI dịch vụ).</p>
+              </div>
+              <div class="soft-box p-2.5">
+                <span class="badge badge-err mb-1">Mode 4</span>
+                <div class="font-bold">Hiện diện thể nhân</div>
+                <p class="text-[var(--muted-foreground)] mt-0.5"><em>Cá nhân</em> tạm thời sang nước ngoài làm việc/cung cấp DV. VD: Giáo sư sang nước ngoài giảng dạy, chuyên gia IT sang tư vấn.</p>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]"><strong>Vai trò TMQT:</strong> Tăng trưởng KT, tiếp cận công nghệ, phân công LĐ quốc tế, đa dạng hàng hóa cho người tiêu dùng, tăng cường hợp tác ngoại giao.</p>
+        </div>
+      </details>
+
+      <!-- Part 2 -->
+      <details class="card theory-item">
+        <summary class="p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="badge badge-pri">Phần 2</span>
+            <span class="font-bold text-sm sm:text-base">5 Học thuyết Thương mại Quốc tế (Slide 11–50)</span>
+          </div>
+          <span class="chev text-[var(--muted-foreground)]">▾</span>
+        </summary>
+        <div class="px-4 pb-4 space-y-3 border-t border-[var(--card-border)] pt-3 text-xs sm:text-sm">
+          <div class="soft-box p-3 space-y-1">
+            <div class="font-bold">2.1 Chủ nghĩa trọng thương (Mercantilism — TK 17–18, Thomas Mun)</div>
+            <p class="text-[var(--muted-foreground)]">Tác phẩm <em>Kho báu của nước Anh nhờ thương mại (1664)</em>. Tư tưởng: Giàu = có thật nhiều <strong>vàng bạc</strong>. Muốn giàu phải <strong>xuất siêu</strong> (khuyến khích XK, hạn chế/cấm NK). Coi TMQT là <strong>trò chơi tổng bằng 0</strong> (zero-sum game): tôi giàu lên là do bạn nghèo đi → Nhà nước phải kiểm soát gắt gao.</p>
+            <p class="text-xs">✅ <em>Đóng góp:</em> Tư tưởng đầu tiên về TMQT, nhấn mạnh vai trò TM &amp; Nhà nước. ❌ <em>Hạn chế:</em> Đồng nhất tiền với của cải; bỏ qua SX; không giải thích được ai nên XK/NK gì.</p>
+          </div>
+          <div class="soft-box p-3 space-y-1.5">
+            <div class="font-bold">2.2 Lý thuyết Lợi thế tuyệt đối (Adam Smith — 1776, "Của cải của các dân tộc")</div>
+            <p class="text-[var(--muted-foreground)]">Phản bác Trọng thương! Giàu có đến từ <strong>năng lực sản xuất</strong>, không chỉ vàng bạc. Mô hình <strong>2×2</strong> (2 QG, 2 sp), LĐ là YTSX duy nhất (chỉ di chuyển trong nước), TM tự do, CP vận chuyển = 0, cạnh tranh hoàn hảo.</p>
+            <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)] text-xs">
+              <strong>Ví dụ dễ hiểu (Slide 20):</strong> 1 giờ làm: Mỹ làm <strong>6 kg lúa mì</strong> hoặc <strong>4 m vải</strong>; Anh làm <strong>1 kg lúa mì</strong> hoặc <strong>5 m vải</strong>.<br>
+              → Mỹ giỏi lúa mì hơn (6 &gt; 1) → Mỹ CMH hoàn toàn lúa mì. Anh giỏi vải hơn (5 &gt; 4) → Anh CMH hoàn toàn vải.<br>
+              → Trao đổi <strong>6 lúa mì = 6 vải</strong>: Mỹ tiết kiệm 0,5 giờ (lợi 2 m vải); Anh tiết kiệm 4,8 giờ (lợi 24 m vải)! <em>Cả hai cùng giàu lên!</em>
+            </div>
+            <p class="text-xs">❌ <em>Điểm yếu chết người:</em> Nếu Mỹ giỏi <strong>cả thép lẫn gạo</strong> (Slide 22: Mỹ 10 thép/30 gạo vs Anh 1 thép/20 gạo) thì Adam Smith bảo... không có thương mại! (Sai với thực tế!)</p>
+          </div>
+          <div class="soft-box p-3 space-y-1.5">
+            <div class="font-bold">2.3 Lý thuyết Lợi thế so sánh (David Ricardo — 1817)</div>
+            <p class="text-[var(--muted-foreground)]">Cứu cánh của Smith! Kể cả khi Mỹ giỏi cả 2 mặt hàng, hai nước <strong>vẫn trao đổi có lợi</strong> miễn là tỷ lệ năng suất khác nhau! Nguyên tắc: Nước giỏi cả 2 chọn mặt hàng mình <strong>giỏi hơn NHIỀU nhất</strong>; nước kém cả 2 chọn mặt hàng mình <strong>kém hơn ÍT nhất</strong>.</p>
+            <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)] text-xs">
+              <strong>Ví dụ Slide 26:</strong> 1 giờ làm: Mỹ 6 lúa mì / 4 vải; Anh 1 lúa mì / 2 vải.<br>
+              → Tỷ số Mỹ/Anh: lúa mì = <strong>6/1 = 6 lần</strong>; vải = <strong>4/2 = 2 lần</strong>.<br>
+              → Mỹ vượt trội hơn hẳn ở lúa mì (6 &gt; 2) → Mỹ LTSS lúa mì. Anh bất lợi ít hơn ở vải (1/2 &gt; 1/6) → Anh LTSS vải!<br>
+              → Đổi <strong>6 lúa mì = 6 vải</strong>: Mỹ lợi 2 m vải (0,5 giờ); Anh lợi 6 m vải (3 giờ)!
+            </div>
+            <p class="text-xs">❌ <em>Điểm yếu:</em> Vẫn giả định LĐ là yếu tố duy nhất (giá trị hàng hóa chỉ tính bằng giờ LĐ), CMH hoàn toàn, chưa giải thích nguồn gốc khác biệt công nghệ/năng suất.</p>
+          </div>
+          <div class="soft-box p-3 space-y-1.5">
+            <div class="font-bold">2.4 LTSS dựa trên Chi phí cơ hội (Gottfried Haberler — 1936, Tân cổ điển)</div>
+            <p class="text-[var(--muted-foreground)]">Giải phóng Ricardo khỏi giả định "chỉ có lao động" bằng khái niệm <strong>chi phí cơ hội (CPCH)</strong>: để sản xuất thêm 1 đơn vị hàng X, phải <em>hy sinh</em> bao nhiêu đơn vị hàng Y (dù dùng LĐ, vốn hay đất đai).</p>
+            <p class="text-xs text-[var(--muted-foreground)]">• <strong>PPF (Đường giới hạn khả năng SX):</strong> Là <strong>đường thẳng</strong> nếu CPCH cố định (như slide 35–37 Nhật &amp; Anh); là <strong>đường cong lõm</strong> nhìn từ gốc tọa độ nếu CPCH tăng dần (mỗi nguồn lực phù hợp ngành khác nhau).<br>• Điểm <strong>trong PPF</strong> = dùng chưa hết nguồn lực (kém hiệu quả). Điểm <strong>ngoài PPF</strong> = không thể tự SX, nhưng có thể <strong>tiêu dùng được nhờ TMQT</strong>!</p>
+          </div>
+          <div class="soft-box p-3 space-y-1.5">
+            <div class="font-bold">2.5 Lý thuyết Heckscher–Ohlin (H–O) &amp; Định lý H–O–S (Slide 39–50)</div>
+            <p class="text-[var(--muted-foreground)]">Mô hình <strong>2×2×2</strong> (2 QG, 2 sp X và Y, 2 YTSX là Lao động <code>L</code> và Vốn <code>K</code>). Công nghệ giống nhau ở 2 nước! Vậy sao vẫn buôn bán? Vì <strong>mức độ dồi dào tương đối khác nhau</strong>!</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)]">
+                <strong>Định lý H–O (cơ sở &amp; mô thức):</strong><br>
+                Nước dồi dào <strong>L</strong> (VD: Việt Nam) → <strong>XK hàng thâm dụng L</strong> (dệt may, da giày).<br>
+                Nước dồi dào <strong>K</strong> (VD: Mỹ, Nhật) → <strong>XK hàng thâm dụng K</strong> (ô tô, máy móc).<br>
+                <em>Điểm mới:</em> PPF cong lõm + CIC (đường bàng quan cộng đồng) → <strong>CMH KHÔNG hoàn toàn</strong> (dừng ở điểm B tiếp tuyến đường giá TG <code>P_B</code>, vẫn SX cả 2 mặt hàng nhưng ít hơn ở ngành NK).
+              </div>
+              <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)]">
+                <strong>Định lý H–O–S (cân bằng giá YTSX &amp; phân phối thu nhập):</strong><br>
+                • TMQT làm <strong>giá tương đối</strong> YTSX (<code>w/r</code>) tiến lại gần nhau giữa 2 nước!<br>
+                • Tại VN (dồi dào L): cầu L tăng → <strong>lương <code>w</code> tăng</strong>; cầu K giảm → <strong>lãi suất <code>r</code> giảm</strong>.<br>
+                • Tại Mỹ (dồi dào K): cầu K tăng → <strong><code>r</code> tăng</strong>; cầu L giảm → <strong><code>w</code> giảm</strong>.<br>
+                → <strong>Chủ sở hữu yếu tố dồi dào ĐƯỢC LỢI; chủ yếu tố khan hiếm CHỊU THIỆT!</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Part 3 -->
+      <details class="card theory-item">
+        <summary class="p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="badge badge-pri">Phần 3</span>
+            <span class="font-bold text-sm sm:text-base">Chính sách Thương mại Quốc tế (Slide 51–58)</span>
+          </div>
+          <span class="chev text-[var(--muted-foreground)]">▾</span>
+        </summary>
+        <div class="px-4 pb-4 space-y-3 border-t border-[var(--card-border)] pt-3 text-xs sm:text-sm">
+          <p>Là hệ thống các quan điểm, nguyên tắc và công cụ Nhà nước dùng để điều chỉnh hoạt động TMQT (nhằm phát triển KT, bảo hộ ngành nội địa, tăng ngân sách, ổn định xã hội/an ninh).</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="soft-box p-3 space-y-1">
+              <div class="font-bold text-[var(--success)]">Tự do hóa thương mại (Free Trade)</div>
+              <p class="text-xs text-[var(--muted-foreground)]">Giảm/bỏ thuế quan &amp; rào cản phi thuế quan. Lợi: hàng rẻ &amp; đa dạng, thúc đẩy cạnh tranh/đổi mới, mở rộng thị trường XK. Nhược: ngành non trẻ trong nước khó trụ, dễ tổn thương khi cú sốc TG xảy ra.</p>
+            </div>
+            <div class="soft-box p-3 space-y-1">
+              <div class="font-bold text-[var(--error)]">Chủ nghĩa bảo hộ (Protectionism)</div>
+              <p class="text-xs text-[var(--muted-foreground)]">Dùng thuế quan, hạn ngạch, rào cản kỹ thuật để che chở DN nội địa. Lợi: bảo vệ việc làm, ngành non trẻ, an ninh quốc gia, thu thuế. Nhược: giá tăng cho người tiêu dùng, mất không xã hội, nguy cơ trả đũa/chiến tranh TM.</p>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]"><strong>Lưu ý:</strong> Thực tế hiếm nước nào 100% tự do hoặc 100% đóng cửa — các nước thường kết hợp linh hoạt 2 xu hướng tùy ngành và thời kỳ.</p>
+        </div>
+      </details>
+
+      <!-- Part 4 -->
+      <details class="card theory-item">
+        <summary class="p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="badge badge-pri">Phần 4</span>
+            <span class="font-bold text-sm sm:text-base">Công cụ Thuế quan, Phi thuế quan &amp; Phòng vệ TM (Slide 59–102)</span>
+          </div>
+          <span class="chev text-[var(--muted-foreground)]">▾</span>
+        </summary>
+        <div class="px-4 pb-4 space-y-3 border-t border-[var(--card-border)] pt-3 text-xs sm:text-sm">
+          <div class="soft-box p-3 space-y-1.5">
+            <div class="font-bold">4.1 Thuế quan (Tariff)</div>
+            <ul class="list-disc pl-5 text-xs text-[var(--muted-foreground)] space-y-1">
+              <li><strong>Theo đối tượng:</strong> Thuế NK (phổ biến nhất), Thuế XK, Thuế quá cảnh.</li>
+              <li><strong>Theo cách tính:</strong> (1) <em>Thuế giá trị (Ad valorem)</em>: % × giá trị (VD 10% giá ô tô) — <strong>bảo vệ SX nội địa tốt hơn khi có lạm phát</strong>; (2) <em>Thuế số lượng (Specific)</em>: $/đơn vị (VD $2/kg thịt bò) — dễ thu, chống gian lận giá nhưng mất tác dụng khi giá tăng (lạm phát); (3) <em>Thuế hỗn hợp (Compound)</em>: kết hợp cả hai.</li>
+              <li><strong>Theo WTO (3 mức thuế):</strong> <em>Thuế trần/ràng buộc (Bound)</em> ≥ <em>Thuế MFN áp dụng (Applied MFN)</em> ≥ <em>Thuế ưu đãi (Preferential - FTA/GSP)</em>.</li>
+              <li><strong>Case study Slide 76 — Chicken Tax (1960s):</strong> Mỹ đánh thuế <strong>25%</strong> lên xe tải nhẹ nhập khẩu (đáp trả châu Âu đánh thuế gà Mỹ), khiến xe bán tải Nhật/Âu khó vào Mỹ suốt nhiều thập kỷ!</li>
+            </ul>
+          </div>
+
+          <div class="soft-box p-3 space-y-1.5">
+            <div class="font-bold">4.2 Hàng rào phi thuế quan (NTMs)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)]">
+                <strong>a. Hạn ngạch NK (Quota):</strong> Giới hạn <em>số lượng/giá trị</em> NK. Khác thuế quan: thuế quan để giá &amp; thu ngân sách CP rõ ràng; hạn ngạch hạn chế cứng số lượng và <em>phần chênh lệch giá (quota rent)</em> có thể rơi vào tay DN/nước XK tùy cách cấp phép!
+                <br><strong>Hạn ngạch thuế quan (TRQ):</strong> Trong hạn ngạch thuế thấp, ngoài hạn ngạch thuế rất cao (VD slide: muối 0%/60%, bông 0%/16%, thuốc lá 28,7%/98,3%).
+              </div>
+              <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)]">
+                <strong>b. Trợ cấp XK:</strong> CP hỗ trợ tiền/thuế/tín dụng cho DN XK (tuyệt đối hoặc % giá trị).<br>
+                <strong>c. Hạn chế XK tự nguyện (VER):</strong> Nước XK "tự nguyện" giới hạn lượng XK theo sức ép nước NK.<br>
+                <strong>d. Các-ten quốc tế:</strong> Liên minh nước XK cùng khống chế sản lượng/giá (VD: <em>OPEC</em>).<br>
+                <strong>e. Mua sắm Chính phủ:</strong> Ưu tiên hàng nội địa (VD: <em>Buy American Act</em> ưu tiên 6%).
+              </div>
+              <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)]">
+                <strong>f. Quản lý giá</strong> (áp giá tính thuế hải quan tối thiểu, giá bán tối đa), <strong>g. Biện pháp liên quan DN</strong> (DN TM nhà nước, hạn chế quyền kinh doanh), <strong>h. Thủ tục hành chính</strong>, <strong>k. Chính sách nội địa</strong> (tỷ lệ nội địa hóa, tỷ giá, vay ưu đãi).
+              </div>
+              <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)]">
+                <strong>i. TBT (Kỹ thuật) vs j. SPS (Vệ sinh dịch tễ):</strong><br>
+                • <strong>TBT:</strong> Quy chuẩn vật lý (kích cỡ, hình dáng, thiết kế), <em>nhãn mác, bao bì, ký hiệu</em>, quy trình SX liên quan sản phẩm.<br>
+                • <strong>SPS:</strong> Bảo vệ <em>tính mạng, sức khỏe con người &amp; động thực vật</em> (an toàn thực phẩm, dư lượng thuốc trừ sâu/chất diệt khuẩn, kiểm dịch).<br>
+                <em>Mẹo slide chai Aquafina:</em> Kích cỡ/dán nhãn → <strong>TBT</strong>; vật liệu an toàn/không dư chất diệt khuẩn → <strong>SPS</strong>!
+              </div>
+            </div>
+          </div>
+
+          <div class="soft-box p-3 space-y-1">
+            <div class="font-bold">4.3 Phòng vệ thương mại (Trade Remedies) — 3 công cụ</div>
+            <p class="text-xs text-[var(--muted-foreground)]">• <strong>Chống bán phá giá:</strong> Biên độ ≥ 2%, thiệt hại đáng kể + nhân quả. Áp thuế bổ sung.<br>• <strong>Chống trợ cấp:</strong> Biên độ ≥ 1%, thiệt hại đáng kể/đe dọa/ngăn cản hình thành ngành + nhân quả. Áp thuế bổ sung.<br>• <strong>Tự vệ:</strong> NK tăng đột biến về lượng, thiệt hại <em>nghiêm trọng</em> + nhân quả. Áp dụng tạm thời với <strong>mọi nguồn NK</strong> (không phân biệt đối xử).</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- Part 5 -->
+      <details class="card theory-item">
+        <summary class="p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="badge badge-pri">Phần 5</span>
+            <span class="font-bold text-sm sm:text-base">Thực tiễn &amp; Xu hướng TMQT (Slide 103–116)</span>
+          </div>
+          <span class="chev text-[var(--muted-foreground)]">▾</span>
+        </summary>
+        <div class="px-4 pb-4 space-y-3 border-t border-[var(--card-border)] pt-3 text-xs sm:text-sm">
+          <!-- Mini SVG Chart from WTO slide 104 -->
+          <div class="soft-box p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-bold text-xs sm:text-sm">Tăng trưởng Khối lượng TM Hàng hóa vs GDP Toàn cầu (2022–2027P, WTO 03/2026)</div>
+              <div class="flex items-center gap-3 text-xs">
+                <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm" style="background: var(--chart-1);"></span>TM hàng hóa (%)</span>
+                <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm" style="background: var(--chart-2);"></span>GDP thực (%)</span>
+              </div>
+            </div>
+            <div id="wto-chart" class="w-full overflow-x-auto"></div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="soft-box p-3 space-y-1">
+              <div class="font-bold text-sm">Cơ cấu &amp; Vị thế (2024–2025)</div>
+              <p class="text-[var(--muted-foreground)]">• <strong>Hàng hóa (2024):</strong> Công nghiệp chế tạo (<strong>65%</strong>), Nhiên liệu &amp; khoáng sản (17%), Nông sản (10%), Khác (8%).<br>• <strong>Dịch vụ (2025):</strong> ~18.310 tỷ USD (<strong>26,4%</strong> tổng TM toàn cầu), tăng nhanh hơn hàng hóa nhờ dịch vụ số/CNTT. Cơ cấu 2024: DV thương mại khác (<strong>58%</strong>), Du lịch (20%), Vận tải (19%), DV gắn với hàng hóa (3%).<br>• <strong>Top XK/NK:</strong> TQ #1 XK hàng hóa, Mỹ #1 NK hàng hóa &amp; #1 XK dịch vụ. <strong>Việt Nam:</strong> vươn lên <strong>#18 XK hàng hóa (2025)</strong> và giữ <strong>#20 NK hàng hóa (2024–2025)</strong>!</p>
+            </div>
+            <div class="soft-box p-3 space-y-1">
+              <div class="font-bold text-sm">4 Xu hướng / Vấn đề nổi bật</div>
+              <ol class="list-decimal pl-4 text-[var(--muted-foreground)] space-y-0.5">
+                <li><strong>Chủ nghĩa bảo hộ gia tăng:</strong> Cạnh tranh Mỹ–Trung, thuế đối ứng, trợ cấp ngành chiến lược.</li>
+                <li><strong>Rào cản phi thuế quan tăng mạnh:</strong> TBT/SPS, <em>CBAM</em> (biên giới carbon EU), <em>EUDR</em> (chống phá rừng), truy xuất nguồn gốc.</li>
+                <li><strong>Thương mại xanh &amp; bền vững:</strong> ESG, năng lượng tái tạo, logistics xanh.</li>
+                <li><strong>Số hóa thương mại:</strong> TMĐT xuyên biên giới, dịch vụ phân phối số, AI &amp; bán dẫn.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ==================== TAB 3: INTERACTIVE GRAPH LAB ==================== -->
+    <section id="tab-lab" class="tab-panel hidden space-y-5">
+      <!-- Lab A: Tariff Graph -->
+      <div class="card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <span class="badge badge-pri mb-1">Lab A • Slide 71–75</span>
+            <h2 class="text-base sm:text-lg font-bold">Đồ thị Tác động Thuế quan — Trường hợp Nước nhỏ</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Kéo thanh trượt để xem diện tích <code>a, b, c, d</code> thay đổi trực tiếp! Bấm vào từng chữ <code>a</code> <code>b</code> <code>c</code> <code>d</code> để hiểu bản chất.</p>
+          </div>
+          <div class="flex gap-1.5 flex-wrap">
+            <button class="btn btn-secondary !py-1 !px-2.5 !text-xs" onclick="setTariffPreset(20, 10)">Mẫu chuẩn (Pw=20, t=10)</button>
+            <button class="btn btn-secondary !py-1 !px-2.5 !text-xs" onclick="setTariffPreset(20, 0)">Bỏ thuế (t=0)</button>
+            <button class="btn btn-secondary !py-1 !px-2.5 !text-xs" onclick="setTariffPreset(20, 30)">Thuế cấm NK (t=30)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <div class="lg:col-span-7 soft-box p-3 space-y-2">
+            <div id="tariff-svg-wrap" class="w-full overflow-x-auto"></div>
+            <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+              <button class="badge cursor-pointer hover:border-[var(--primary)]" onclick="highlightArea('a')" style="border-color: var(--chart-2);">■ a: ΔPS (+)</button>
+              <button class="badge cursor-pointer hover:border-[var(--primary)]" onclick="highlightArea('b')" style="border-color: var(--error);">■ b: Lệch lạc SX (−)</button>
+              <button class="badge cursor-pointer hover:border-[var(--primary)]" onclick="highlightArea('c')" style="border-color: var(--chart-1);">■ c: Thuế CP (+)</button>
+              <button class="badge cursor-pointer hover:border-[var(--primary)]" onclick="highlightArea('d')" style="border-color: var(--warning);">■ d: Lệch lạc TD (−)</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3">
+            <div class="soft-box p-3 space-y-3 text-xs">
+              <div class="text-[var(--muted-foreground)]">Hàm thị trường cố định: <code>Qs = P</code>, <code>Qd = 100 − P</code> (Cân bằng tự cung tự cấp: <code>P* = 50, Q* = 50</code>)</div>
+              <label class="block space-y-1">
+                <div class="flex justify-between"><span>Giá thế giới (<code>Pw</code>)</span><strong id="lbl-pw" class="tabular">20</strong></div>
+                <input id="sl-pw" type="range" min="10" max="40" step="2" value="20" class="w-full" oninput="updateTariffLab()" />
+              </label>
+              <label class="block space-y-1">
+                <div class="flex justify-between"><span>Thuế nhập khẩu đơn vị (<code>t</code>)</span><strong id="lbl-t" class="tabular">10</strong></div>
+                <input id="sl-t" type="range" min="0" max="40" step="2" value="10" class="w-full" oninput="updateTariffLab()" />
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 text-xs tabular">
+              <div class="soft-box p-2.5"><div class="text-[var(--muted-foreground)]">Trước thuế (Pw=<span id="t-pw">20</span>)</div><div class="font-semibold mt-0.5">S1=<span id="t-s1">20</span> • D1=<span id="t-d1">80</span></div><div>NK₁ = <strong id="t-m1">60</strong></div></div>
+              <div class="soft-box p-2.5"><div class="text-[var(--muted-foreground)]">Sau thuế (Pt=<span id="t-pt">30</span>)</div><div class="font-semibold mt-0.5">S2=<span id="t-s2">30</span> • D2=<span id="t-d2">70</span></div><div>NK₂ = <strong id="t-m2">40</strong></div></div>
+              <div class="soft-box p-2.5"><div class="text-[var(--muted-foreground)]">ΔCS = −(a+b+c+d)</div><div id="t-dcs" class="text-sm font-bold text-[var(--error)]">−750</div></div>
+              <div class="soft-box p-2.5"><div class="text-[var(--muted-foreground)]">ΔPS = +a</div><div id="t-dps" class="text-sm font-bold text-[var(--success)]">+250</div></div>
+              <div class="soft-box p-2.5"><div class="text-[var(--muted-foreground)]">ΔTR (CP) = +c</div><div id="t-dtr" class="text-sm font-bold text-[var(--primary)]">+400</div></div>
+              <div class="soft-box p-2.5"><div class="text-[var(--muted-foreground)]">Mất không WL = −(b+d)</div><div id="t-wl" class="text-sm font-bold text-[var(--error)]">−100</div><div class="text-[11px] text-[var(--muted-foreground)]">b=<span id="t-b">50</span>, d=<span id="t-d">50</span></div></div>
+            </div>
+
+            <div id="area-explain" class="soft-box p-3 text-xs text-[var(--muted-foreground)]">
+              👆 Bấm vào các nút <strong>a, b, c, d</strong> bên dưới đồ thị để xem giải thích ý nghĩa kinh tế!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab B: Haberler PPF -->
+      <div class="card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <span class="badge badge-ok mb-1">Lab B • Slide 35–37</span>
+            <h2 class="text-base sm:text-lg font-bold">Đường PPF &amp; Lợi ích TMQT (Ví dụ Nhật – Anh)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Nhật: <code>120V = 180TV</code> (1TV = 0,67V). Anh: <code>120V = 60TV</code> (1TV = 2V). Kéo tỷ lệ trao đổi thế giới để xem 2 nước vượt ra ngoài PPF!</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button class="btn btn-secondary !py-1 !px-2.5 !text-xs" onclick="setPpfTerms(1.0)">Mẫu Slide (1TV = 1V)</button>
+            <button class="btn btn-secondary !py-1 !px-2.5 !text-xs" onclick="setPpfTerms(1.5)">Có lợi hơn cho Nhật (1,5V)</button>
+          </div>
+        </div>
+
+        <div class="soft-box p-3 space-y-2 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <label class="flex-1 min-w-[220px] space-y-1">
+              <div class="flex justify-between"><span>Giá thế giới của <strong>1 TV</strong> (tính bằng mét Vải):</span><strong id="lbl-ppf-p" class="tabular text-[var(--primary)]">1.00 Vải / 1 TV</strong></div>
+              <input id="sl-ppf-p" type="range" min="0.7" max="1.95" step="0.05" value="1.0" class="w-full" oninput="updatePpfLab()" />
+            </label>
+            <div class="soft-box px-3 py-1.5 tabular">
+              Giả sử trao đổi cố định: <strong>70 TV</strong> lấy <strong id="ppf-ex-cloth" class="text-[var(--primary)]">70 Vải</strong>
+            </div>
+          </div>
+          <p id="ppf-status" class="text-xs text-[var(--success)] font-medium">✅ Hợp lệ! Vì 0,67 &lt; 1,00 &lt; 2,00 → Cả Nhật và Anh đều có lợi!</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="soft-box p-3 space-y-2">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-bold text-sm">🇯🇵 Nhật Bản (LTSS: TV)</span>
+              <span id="jp-gain" class="badge badge-ok tabular">+10V, +20TV</span>
+            </div>
+            <div id="ppf-jp-svg" class="w-full"></div>
+            <div class="text-xs text-[var(--muted-foreground)] tabular" id="jp-desc"></div>
+          </div>
+          <div class="soft-box p-3 space-y-2">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-bold text-sm">🇬🇧 Anh (LTSS: Vải)</span>
+              <span id="uk-gain" class="badge badge-ok tabular">+10V, +30TV</span>
+            </div>
+            <div id="ppf-uk-svg" class="w-full"></div>
+            <div class="text-xs text-[var(--muted-foreground)] tabular" id="uk-desc"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CALCULATION EXERCISES ==================== -->
+    <section id="tab-calc" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">Xưởng Bài Tập Tính Toán — Luyện Đi Luyện Lại Vô Hạn!</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Mỗi dạng có <strong>bài mẫu từ slide</strong> + nút <strong>🎲 Sinh bài mới</strong> để luyện đến khi thuần thục tuyệt đối.</p>
+        </div>
+      </div>
+
+      <!-- Sub-tabs for 4 calc types -->
+      <div class="flex items-center gap-1.5 overflow-x-auto scrollbar-thin pb-1">
+        <button class="sub-pill active btn btn-secondary !py-1.5 !px-3 !text-xs whitespace-nowrap" data-calc="adv" onclick="switchCalc('adv')">Dạng 1: LTTĐ &amp; LTSS</button>
+        <button class="sub-pill btn btn-secondary !py-1.5 !px-3 !text-xs whitespace-nowrap" data-calc="ppf" onclick="switchCalc('ppf')">Dạng 2: Chi phí cơ hội &amp; PPF</button>
+        <button class="sub-pill btn btn-secondary !py-1.5 !px-3 !text-xs whitespace-nowrap" data-calc="tariff" onclick="switchCalc('tariff')">Dạng 3: Thuế quan nước nhỏ</button>
+        <button class="sub-pill btn btn-secondary !py-1.5 !px-3 !text-xs whitespace-nowrap" data-calc="ave" onclick="switchCalc('ave')">Dạng 4: AVE &amp; Hạn ngạch thuế quan</button>
+      </div>
+
+      <!-- Calc Type 1: Absolute & Comparative Advantage -->
+      <div id="calc-adv" class="calc-panel card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-1.5">
+            <button class="btn btn-secondary !py-1 !px-2.5 !text-xs" onclick="loadAdvPreset('smith')">Slide 20 (A. Smith)</button>
+            <button class="btn btn-secondary !py-1 !px-2.5 !text-xs" onclick="loadAdvPreset('ricardo')">Slide 26 (D. Ricardo)</button>
+            <button class="btn btn-secondary !py-1 !px-2.5 !text-xs" onclick="loadAdvPreset('trap')">Slide 22 (Bẫy LTTĐ)</button>
+            <button class="btn btn-secondary !py-1 !px-2.5 !text-xs" onclick="loadAdvPreset('cost')">Bẫy giờ/sp (Chi phí)</button>
+          </div>
+          <button class="btn btn-primary !py-1.5 !px-3 !text-xs" onclick="genRandomAdv()">🎲 Sinh bài mới ngẫu nhiên</button>
+        </div>
+        <div id="adv-body" class="space-y-4"></div>
+      </div>
+
+      <!-- Calc Type 2: Opportunity Cost & PPF -->
+      <div id="calc-ppf" class="calc-panel hidden card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-1.5">
+            <button class="btn btn-secondary !py-1 !px-2.5 !text-xs" onclick="loadPpfExPreset('slide')">Slide 35 (Nhật – Anh)</button>
+            <button class="btn btn-secondary !py-1 !px-2.5 !text-xs" onclick="loadPpfExPreset('vnkr')">Bài mẫu VN – Hàn Quốc</button>
+          </div>
+          <button class="btn btn-primary !py-1.5 !px-3 !text-xs" onclick="genRandomPpfEx()">🎲 Sinh bài mới ngẫu nhiên</button>
+        </div>
+        <div id="ppf-ex-body" class="space-y-4"></div>
+      </div>
+
+      <!-- Calc Type 3: Tariff Calculation -->
+      <div id="calc-tariff" class="calc-panel hidden card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-1.5">
+            <button class="btn btn-secondary !py-1 !px-2.5 !text-xs" onclick="loadTariffExPreset('easy')">Cơ bản (thuế số lượng)</button>
+            <button class="btn btn-secondary !py-1 !px-2.5 !text-xs" onclick="loadTariffExPreset('pct')">Nâng cao (thuế % giá trị)</button>
+          </div>
+          <button class="btn btn-primary !py-1.5 !px-3 !text-xs" onclick="genRandomTariffEx()">🎲 Sinh bài mới ngẫu nhiên</button>
+        </div>
+        <div id="tariff-ex-body" class="space-y-4"></div>
+      </div>
+
+      <!-- Calc Type 4: AVE & TRQ -->
+      <div id="calc-ave" class="calc-panel hidden card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-1.5">
+            <button class="btn btn-secondary !py-1 !px-2.5 !text-xs" onclick="loadAvePreset('beef')">Slide 64 (Thịt bò)</button>
+            <button class="btn btn-secondary !py-1 !px-2.5 !text-xs" onclick="loadAvePreset('watch')">Slide 65 (Đồng hồ &amp; Lạm phát)</button>
+            <button class="btn btn-secondary !py-1 !px-2.5 !text-xs" onclick="loadAvePreset('trq')">Slide 81 (Hạn ngạch thuế quan)</button>
+          </div>
+          <button class="btn btn-primary !py-1.5 !px-3 !text-xs" onclick="genRandomAve()">🎲 Sinh bài mới ngẫu nhiên</button>
+        </div>
+        <div id="ave-ex-body" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: CASES & CLASSIFICATION ==================== -->
+    <section id="tab-cases" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">Bài Tập Tình Huống &amp; Phân Loại Thực Tế (26 Tình Huống)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Chọn đáp án trực tiếp để luyện phản xạ — đúng sai hiện giải thích ngay lập tức!</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 overflow-x-auto scrollbar-thin pb-1">
+        <button class="sub-pill active btn btn-secondary !py-1.5 !px-3 !text-xs whitespace-nowrap" data-case="gats" onclick="switchCase('gats')">GATS Mode 1–4 (8)</button>
+        <button class="sub-pill btn btn-secondary !py-1.5 !px-3 !text-xs whitespace-nowrap" data-case="tbtsps" onclick="switchCase('tbtsps')">TBT vs SPS (10)</button>
+        <button class="sub-pill btn btn-secondary !py-1.5 !px-3 !text-xs whitespace-nowrap" data-case="remedy" onclick="switchCase('remedy')">Phòng vệ TM (8)</button>
+        <button class="sub-pill btn btn-secondary !py-1.5 !px-3 !text-xs whitespace-nowrap" data-case="essay" onclick="switchCase('essay')">Tự luận ngắn hay ra thi (6)</button>
+      </div>
+
+      <div id="cases-container" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 6: MCQ QUIZ ==================== -->
+    <section id="tab-quiz" class="tab-panel hidden space-y-4">
+      <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">Ngân Hàng Trắc Nghiệm Chương 2 (40 Câu)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Chấm điểm từng câu ngay lập tức hoặc bật chế độ <strong>Thi thử 20 câu</strong> xáo trộn!</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <select id="quiz-filter" class="input-field !py-1.5 !text-xs" onchange="renderQuiz()">
+            <option value="all">Tất cả chủ đề (40 câu)</option>
+            <option value="overview">Phần 1: Tổng quan &amp; GATS</option>
+            <option value="theory">Phần 2: 5 Học thuyết TMQT</option>
+            <option value="tariff">Phần 3–4a: Chính sách &amp; Thuế quan</option>
+            <option value="ntm">Phần 4b: Phi thuế quan &amp; Phòng vệ TM</option>
+            <option value="trend">Phần 5: Thực tiễn &amp; Xu hướng</option>
+          </select>
+          <button class="btn btn-primary !py-1.5 !px-3 !text-xs" onclick="startMockExam()">📝 Thi thử 20 câu ngẫu nhiên</button>
+          <button class="btn btn-secondary !py-1.5 !px-3 !text-xs" onclick="resetQuizAnswers()">↺ Làm lại</button>
+        </div>
+      </div>
+
+      <div id="quiz-summary" class="soft-box p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span id="quiz-score-text" class="font-semibold">Đã trả lời: 0 / 40 • Đúng: 0</span>
+        <div class="flex gap-2">
+          <button id="btn-retry-wrong" class="btn btn-secondary !py-1 !px-2.5 !text-xs hidden" onclick="retryWrongQuiz()">🔁 Chỉ làm lại câu sai</button>
+        </div>
+      </div>
+
+      <div id="quiz-list" class="space-y-3"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==================== STATE & STORAGE ====================
+    const STORE_KEY = 'qhktqt_ch2_progress_v1';
+    let state = {
+      correct: 0,
+      done: 0,
+      quizAnswers: {}, // qid -> chosen index
+      caseAnswers: {}, // cid -> chosen value
+      quizSubset: null, // array of qids or null
+    };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORE_KEY));
+      if (saved && typeof saved === 'object') state = Object.assign(state, saved);
+    } catch (e) {}
+
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      document.getElementById('stat-correct').textContent = `${state.correct} đúng`;
+      document.getElementById('stat-done').textContent = `${state.done} bài`;
+    }
+    function bumpStats(isCorrect) {
+      state.done++;
+      if (isCorrect) state.correct++;
+      saveState();
+    }
+    function resetProgress() {
+      if (!confirm('Xóa toàn bộ tiến độ làm bài và điểm đã lưu?')) return;
+      state = { correct: 0, done: 0, quizAnswers: {}, caseAnswers: {}, quizSubset: null };
+      saveState();
+      renderCases(currentCaseCat);
+      renderQuiz();
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tabId);
+      });
+      if (tabId === 'lab') { updateTariffLab(); updatePpfLab(); }
+      if (tabId === 'theory') renderWtoChart();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function toggleAllTheory(open) {
+      document.querySelectorAll('.theory-item').forEach(d => d.open = open);
+    }
+    function switchCalc(calcId) {
+      document.querySelectorAll('.calc-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`calc-${calcId}`).classList.remove('hidden');
+      document.querySelectorAll('[data-calc]').forEach(b => b.classList.toggle('active', b.dataset.calc === calcId));
+    }
+
+    // Helper math formatting
+    const fmt = (n, d = 2) => {
+      if (!isFinite(n)) return '-';
+      const r = Math.round(n * Math.pow(10, d)) / Math.pow(10, d);
+      return Number.isInteger(r) ? String(r) : r.toFixed(d).replace(/\.?0+$/, '');
+    };
+    const approxEq = (val, target, tol = 0.08) => {
+      const num = parseFloat(String(val).replace(',', '.').trim());
+      if (isNaN(num)) return false;
+      return Math.abs(num - target) <= tol;
+    };
+    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+    // ==================== WTO MINI CHART ====================
+    function renderWtoChart() {
+      const wrap = document.getElementById('wto-chart');
+      if (!wrap) return;
+      const data = [
+        { yr: '2022', t: 2.3, g: 3.4 },
+        { yr: '2023', t: -0.9, g: 2.9 },
+        { yr: '2024', t: 2.7, g: 2.9 },
+        { yr: '2025', t: 4.6, g: 2.9 },
+        { yr: '2026P', t: 1.9, g: 2.8 },
+        { yr: '2027P', t: 2.6, g: 2.8 },
+      ];
+      const W = 600, H = 190, pl = 42, pr = 16, pt = 18, pb = 28;
+      const cw = W - pl - pr, ch = H - pt - pb;
+      const minV = -2, maxV = 6;
+      const y = v => pt + ((maxV - v) / (maxV - minV)) * ch;
+      const y0 = y(0);
+      const groupW = cw / data.length;
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[420px] h-auto text-xs">`;
+      [-2, 0, 2, 4, 6].forEach(v => {
+        svg += `<line x1="${pl}" y1="${y(v)}" x2="${W - pr}" y2="${y(v)}" stroke="var(--border)" stroke-dasharray="${v === 0 ? '' : '3 3'}" stroke-width="${v === 0 ? 1.4 : 1}" />`;
+        svg += `<text x="${pl - 6}" y="${y(v) + 4}" text-anchor="end" fill="var(--muted-foreground)" font-size="11">${v}%</text>`;
+      });
+      data.forEach((d, i) => {
+        const cx = pl + i * groupW + groupW / 2;
+        const bw = 22;
+        const th = Math.abs(y(d.t) - y0);
+        const ty = d.t >= 0 ? y(d.t) : y0;
+        const gh = Math.abs(y(d.g) - y0);
+        const gy = d.g >= 0 ? y(d.g) : y0;
+        svg += `<rect x="${cx - bw - 2}" y="${ty}" width="${bw}" height="${th}" rx="3" fill="var(--chart-1)" />`;
+        svg += `<text x="${cx - bw / 2 - 2}" y="${d.t >= 0 ? ty - 4 : ty + th + 12}" text-anchor="middle" fill="var(--foreground)" font-size="10.5" font-weight="600">${d.t}</text>`;
+        svg += `<rect x="${cx + 2}" y="${gy}" width="${bw}" height="${gh}" rx="3" fill="var(--chart-2)" />`;
+        svg += `<text x="${cx + bw / 2 + 2}" y="${gy - 4}" text-anchor="middle" fill="var(--foreground)" font-size="10.5" font-weight="600">${d.g}</text>`;
+        svg += `<text x="${cx}" y="${H - 8}" text-anchor="middle" fill="var(--muted-foreground)" font-size="11.5" font-weight="600">${d.yr}</text>`;
+      });
+      svg += `</svg>`;
+      wrap.innerHTML = svg;
+    }
+
+    // ==================== LAB A: TARIFF GRAPH ====================
+    let activeArea = null;
+    function setTariffPreset(pw, t) {
+      document.getElementById('sl-pw').value = pw;
+      document.getElementById('sl-t').value = t;
+      updateTariffLab();
+    }
+    function highlightArea(k) {
+      activeArea = activeArea === k ? null : k;
+      const msgs = {
+        a: '<strong>Vùng a (Hình thang ΔPS):</strong> Phần lợi ích được <em>chuyển dịch</em> từ người tiêu dùng sang nhà sản xuất nội địa do giá tăng từ Pw lên Pw+t. Không phải mất mát của cả nước!',
+        b: '<strong>Vùng b (Tam giác mất không do sản xuất):</strong> Do giá cao giả tạo, nhà SX nội địa cố sản xuất thêm từ S1 lên S2 dù chi phí thực tế đắt hơn giá thế giới Pw → lãng phí nguồn lực xã hội!',
+        c: '<strong>Vùng c (Hình chữ nhật doanh thu Chính phủ):</strong> Chính phủ thu được = Lượng NK sau thuế (NK₂) × Mức thuế (t). Vẫn nằm trong nền kinh tế (chuyển từ người TD sang CP).',
+        d: '<strong>Vùng d (Tam giác mất không do tiêu dùng):</strong> Vì hàng đắt hơn, người tiêu dùng phải cắt giảm lượng mua từ D1 xuống D2 dù sẵn sàng trả giá cao hơn Pw → mất phúc lợi xã hội!'
+      };
+      document.getElementById('area-explain').innerHTML = activeArea ? msgs[activeArea] : '👆 Bấm vào các nút <strong>a, b, c, d</strong> bên dưới đồ thị để xem giải thích ý nghĩa kinh tế!';
+      updateTariffLab();
+    }
+    function updateTariffLab() {
+      const pw = Number(document.getElementById('sl-pw').value);
+      const tRaw = Number(document.getElementById('sl-t').value);
+      const maxT = 50 - pw;
+      const t = Math.min(tRaw, maxT);
+      const pt = pw + t;
+      const s1 = pw, d1 = 100 - pw, m1 = Math.max(0, d1 - s1);
+      const s2 = pt, d2 = 100 - pt, m2 = Math.max(0, d2 - s2);
+      const a = ((s1 + s2) / 2) * t;
+      const b = 0.5 * (s2 - s1) * t;
+      const c = m2 * t;
+      const d = 0.5 * (d1 - d2) * t;
+      const dcs = -(a + b + c + d);
+      const wl = -(b + d);
+
+      document.getElementById('lbl-pw').textContent = pw;
+      document.getElementById('lbl-t').textContent = `${tRaw}${tRaw > maxT ? ` (hiệu lực: ${t})` : ''}`;
+      document.getElementById('t-pw').textContent = pw;
+      document.getElementById('t-pt').textContent = pt;
+      document.getElementById('t-s1').textContent = s1;
+      document.getElementById('t-d1').textContent = d1;
+      document.getElementById('t-m1').textContent = m1;
+      document.getElementById('t-s2').textContent = s2;
+      document.getElementById('t-d2').textContent = d2;
+      document.getElementById('t-m2').textContent = m2;
+      document.getElementById('t-dcs').textContent = `−${fmt(Math.abs(dcs), 1)}`;
+      document.getElementById('t-dps').textContent = `+${fmt(a, 1)}`;
+      document.getElementById('t-dtr').textContent = `+${fmt(c, 1)}`;
+      document.getElementById('t-wl').textContent = `−${fmt(Math.abs(wl), 1)}`;
+      document.getElementById('t-b').textContent = fmt(b, 1);
+      document.getElementById('t-d').textContent = fmt(d, 1);
+
+      // Draw SVG (0..100 Q, 0..100 P)
+      const W = 480, H = 310, pl = 44, pr = 22, ptPad = 20, pb = 38;
+      const cw = W - pl - pr, ch = H - ptPad - pb;
+      const x = q => pl + (q / 100) * cw;
+      const y = p => ptPad + ((100 - p) / 100) * ch;
+      const op = k => (!activeArea || activeArea === k) ? 0.36 : 0.1;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[340px] h-auto">`;
+      // Areas a, b, c, d
+      if (t > 0) {
+        svg += `<polygon points="${x(0)},${y(pw)} ${x(s1)},${y(pw)} ${x(s2)},${y(pt)} ${x(0)},${y(pt)}" fill="var(--chart-2)" fill-opacity="${op('a')}" stroke="var(--chart-2)" stroke-width="${activeArea==='a'?2:0.5}" />`;
+        svg += `<polygon points="${x(s1)},${y(pw)} ${x(s2)},${y(pw)} ${x(s2)},${y(pt)}" fill="var(--error)" fill-opacity="${op('b')}" stroke="var(--error)" stroke-width="${activeArea==='b'?2:0.5}" />`;
+        if (m2 > 0) svg += `<rect x="${x(s2)}" y="${y(pt)}" width="${x(d2)-x(s2)}" height="${y(pw)-y(pt)}" fill="var(--chart-1)" fill-opacity="${op('c')}" stroke="var(--chart-1)" stroke-width="${activeArea==='c'?2:0.5}" />`;
+        svg += `<polygon points="${x(d2)},${y(pt)} ${x(d2)},${y(pw)} ${x(d1)},${y(pw)}" fill="var(--warning)" fill-opacity="${op('d')}" stroke="var(--warning)" stroke-width="${activeArea==='d'?2:0.5}" />`;
+      }
+      // Axes
+      svg += `<line x1="${pl}" y1="${y(100)}" x2="${pl}" y2="${y(0)}" stroke="var(--foreground)" stroke-width="1.5"/>`;
+      svg += `<line x1="${pl}" y1="${y(0)}" x2="${x(100)}" y2="${y(0)}" stroke="var(--foreground)" stroke-width="1.5"/>`;
+      svg += `<text x="${pl-6}" y="${y(100)+4}" text-anchor="end" fill="var(--foreground)" font-size="12" font-weight="700">P</text>`;
+      svg += `<text x="${x(100)-2}" y="${y(0)+16}" text-anchor="end" fill="var(--foreground)" font-size="12" font-weight="700">Q</text>`;
+
+      // S & D curves
+      svg += `<line x1="${x(0)}" y1="${y(0)}" x2="${x(95)}" y2="${y(95)}" stroke="var(--chart-2)" stroke-width="2.4"/>`;
+      svg += `<text x="${x(92)}" y="${y(92)-6}" fill="var(--chart-2)" font-size="12" font-weight="700">S</text>`;
+      svg += `<line x1="${x(5)}" y1="${y(95)}" x2="${x(100)}" y2="${y(0)}" stroke="var(--chart-1)" stroke-width="2.4"/>`;
+      svg += `<text x="${x(92)}" y="${y(14)}" fill="var(--chart-1)" font-size="12" font-weight="700">D</text>`;
+
+      // Price lines
+      svg += `<line x1="${pl}" y1="${y(pw)}" x2="${x(d1)}" y2="${y(pw)}" stroke="var(--foreground)" stroke-dasharray="4 3" stroke-width="1.2"/>`;
+      svg += `<text x="${pl-6}" y="${y(pw)+4}" text-anchor="end" fill="var(--foreground)" font-size="11" font-weight="600">Pw</text>`;
+      if (t > 0) {
+        svg += `<line x1="${pl}" y1="${y(pt)}" x2="${x(d2)}" y2="${y(pt)}" stroke="var(--error)" stroke-dasharray="4 3" stroke-width="1.4"/>`;
+        svg += `<text x="${pl-6}" y="${y(pt)+4}" text-anchor="end" fill="var(--error)" font-size="11" font-weight="700">Pw+t</text>`;
+      }
+      // Dashed drops
+      [[s1,'S1',0],[d1,'D1',0]].forEach(([q,lbl]) => {
+        svg += `<line x1="${x(q)}" y1="${y(pw)}" x2="${x(q)}" y2="${y(0)}" stroke="var(--muted-foreground)" stroke-dasharray="2 2" stroke-width="1"/>`;
+        svg += `<text x="${x(q)}" y="${y(0)+14}" text-anchor="middle" fill="var(--muted-foreground)" font-size="10.5">${lbl}</text>`;
+      });
+      if (t > 0) {
+        [[s2,'S2'],[d2,'D2']].forEach(([q,lbl]) => {
+          svg += `<line x1="${x(q)}" y1="${y(pt)}" x2="${x(q)}" y2="${y(0)}" stroke="var(--error)" stroke-dasharray="2 2" stroke-width="1"/>`;
+          svg += `<text x="${x(q)}" y="${y(0)+27}" text-anchor="middle" fill="var(--error)" font-size="10.5" font-weight="600">${lbl}</text>`;
+        });
+      }
+      // Area letters
+      if (t >= 4) {
+        svg += `<text x="${x(s1*0.48)}" y="${y((pw+pt)/2)+4}" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">a</text>`;
+        if (s2 - s1 >= 4) svg += `<text x="${x(s1+(s2-s1)*0.68)}" y="${y(pw+t*0.3)+4}" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">b</text>`;
+        if (m2 >= 6) svg += `<text x="${x((s2+d2)/2)}" y="${y((pw+pt)/2)+4}" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">c</text>`;
+        if (d1 - d2 >= 4) svg += `<text x="${x(d2+(d1-d2)*0.32)}" y="${y(pw+t*0.3)+4}" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">d</text>`;
+      }
+      // Autarky dot
+      svg += `<circle cx="${x(50)}" cy="${y(50)}" r="3.5" fill="var(--foreground)"/>`;
+      svg += `<text x="${x(50)}" y="${y(50)-8}" text-anchor="middle" fill="var(--muted-foreground)" font-size="11">E (P*=50)</text>`;
+      // Slide letters reference
+      svg += `<text x="${pl+6}" y="${y(95)+4}" fill="var(--muted-foreground)" font-size="11">A</text>`;
+      svg += `</svg>`;
+      document.getElementById('tariff-svg-wrap').innerHTML = svg;
+    }
+
+    // ==================== LAB B: PPF HABERLER ====================
+    function setPpfTerms(p) {
+      document.getElementById('sl-ppf-p').value = p;
+      updatePpfLab();
+    }
+    function drawPpfSvg(elId, maxX, maxY, prodPt, tradeEnd, autarkyPt, xLabel, yLabel) {
+      const W = 360, H = 220, pl = 42, pr = 20, pt = 18, pb = 34;
+      const cw = W - pl - pr, ch = H - pt - pb;
+      const sx = v => pl + (v / 180) * cw;
+      const sy = v => pt + ((200 - v) / 200) * ch;
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">`;
+      svg += `<line x1="${pl}" y1="${sy(200)}" x2="${pl}" y2="${sy(0)}" stroke="var(--foreground)" stroke-width="1.4"/>`;
+      svg += `<line x1="${pl}" y1="${sy(0)}" x2="${sx(180)}" y2="${sy(0)}" stroke="var(--foreground)" stroke-width="1.4"/>`;
+      svg += `<text x="${pl-5}" y="${sy(192)}" text-anchor="end" fill="var(--muted-foreground)" font-size="11" font-weight="600">${yLabel}</text>`;
+      svg += `<text x="${sx(178)}" y="${sy(0)+26}" text-anchor="end" fill="var(--muted-foreground)" font-size="11" font-weight="600">${xLabel}</text>`;
+      // PPF line
+      svg += `<line x1="${sx(0)}" y1="${sy(maxY)}" x2="${sx(maxX)}" y2="${sy(0)}" stroke="var(--chart-2)" stroke-width="2.5"/>`;
+      // Trade consumption line from specialization point
+      svg += `<line x1="${sx(prodPt[0])}" y1="${sy(prodPt[1])}" x2="${sx(tradeEnd[0])}" y2="${sy(tradeEnd[1])}" stroke="var(--chart-1)" stroke-width="2" stroke-dasharray="5 3"/>`;
+      // Points
+      svg += `<circle cx="${sx(autarkyPt[0])}" cy="${sy(autarkyPt[1])}" r="4.5" fill="var(--muted-foreground)"/>`;
+      svg += `<text x="${sx(autarkyPt[0])+7}" y="${sy(autarkyPt[1])+4}" fill="var(--foreground)" font-size="10.5">A(${autarkyPt[0]},${autarkyPt[1]})</text>`;
+      svg += `<circle cx="${sx(prodPt[0])}" cy="${sy(prodPt[1])}" r="5" fill="var(--chart-2)"/>`;
+      svg += `<text x="${sx(prodPt[0])+(prodPt[0]>100?-42:8)}" y="${sy(prodPt[1])+(prodPt[1]>100?4:-8)}" fill="var(--chart-2)" font-size="10.5" font-weight="700">B(${prodPt[0]},${prodPt[1]})</text>`;
+      svg += `<circle cx="${sx(tradeEnd[0])}" cy="${sy(tradeEnd[1])}" r="5.5" fill="var(--primary)"/>`;
+      svg += `<text x="${sx(tradeEnd[0])+8}" y="${sy(tradeEnd[1])-6}" fill="var(--primary)" font-size="11" font-weight="700">E(${fmt(tradeEnd[0],0)},${fmt(tradeEnd[1],0)})</text>`;
+      svg += `</svg>`;
+      document.getElementById(elId).innerHTML = svg;
+    }
+    function updatePpfLab() {
+      const p = Number(document.getElementById('sl-ppf-p').value);
+      const exTV = 70;
+      const exCloth = Math.round(exTV * p);
+      document.getElementById('lbl-ppf-p').textContent = `${p.toFixed(2)} Vải / 1 TV`;
+      document.getElementById('ppf-ex-cloth').textContent = `${exCloth} Vải`;
+
+      // Japan: autarky A(60V, 90TV), specialize B(0V, 180TV), export 70TV for exCloth V -> E(exCloth, 110)
+      const jpE = [exCloth, 180 - exTV];
+      const jpGainV = jpE[0] - 60, jpGainT = jpE[1] - 90;
+      // UK: autarky A*(40V, 40TV), specialize B*(120V, 0TV), export exCloth V for 70TV -> E*(120 - exCloth, 70)
+      const ukE = [120 - exCloth, exTV];
+      const ukGainV = ukE[0] - 40, ukGainT = ukE[1] - 40;
+
+      drawPpfSvg('ppf-jp-svg', 120, 180, [0, 180], jpE, [60, 90], 'Vải (m)', 'TV');
+      drawPpfSvg('ppf-uk-svg', 120, 60, [120, 0], ukE, [40, 40], 'Vải (m)', 'TV');
+
+      document.getElementById('jp-gain').textContent = `${jpGainV >= 0 ? '+' : ''}${jpGainV}V, ${jpGainT >= 0 ? '+' : ''}${jpGainT}TV`;
+      document.getElementById('jp-gain').className = `badge tabular ${jpGainV >= 0 && jpGainT >= 0 ? 'badge-ok' : 'badge-warn'}`;
+      document.getElementById('uk-gain').textContent = `${ukGainV >= 0 ? '+' : ''}${ukGainV}V, ${ukGainT >= 0 ? '+' : ''}${ukGainT}TV`;
+      document.getElementById('uk-gain').className = `badge tabular ${ukGainV >= 0 && ukGainT >= 0 ? 'badge-ok' : 'badge-warn'}`;
+
+      document.getElementById('jp-desc').innerHTML = `SX tại <strong>B(0V, 180TV)</strong> → Xuất 70TV, nhập ${exCloth}V → Tiêu dùng <strong>E(${jpE[0]}V, ${jpE[1]}TV)</strong> (nằm ${p > 2/3 ? 'NGOÀI' : 'TRONG'} PPF!).`;
+      document.getElementById('uk-desc').innerHTML = `SX tại <strong>B*(120V, 0TV)</strong> → Xuất ${exCloth}V, nhập 70TV → Tiêu dùng <strong>E*(${ukE[0]}V, ${ukE[1]}TV)</strong>${ukE[0] < 0 ? ' <span class="text-[var(--error)]">(vượt quá khả năng 120V!)</span>' : '!'}`;
+
+      const status = document.getElementById('ppf-status');
+      if (ukE[0] < 0) {
+        status.className = 'text-xs text-[var(--error)] font-medium';
+        status.textContent = `⚠️ Giá 1TV = ${p.toFixed(2)}V quá cao khiến 70TV cần ${exCloth}V > 120V tối đa của Anh! Giảm p xuống ≤ 1.70V để trao đổi khả thi với Q=70TV.`;
+      } else if (jpGainV > 0 && ukGainV > 0) {
+        status.className = 'text-xs text-[var(--success)] font-medium';
+        status.textContent = `✅ Cả hai đều tăng tiêu dùng CẢ Vải lẫn TV so với tự cung tự cấp! (Khoảng trao đổi có lợi: 0,67 < ${p.toFixed(2)} < 2,00)`;
+      } else {
+        status.className = 'text-xs text-[var(--warning)] font-medium';
+        status.textContent = `ℹ️ Tỷ lệ này vẫn có lợi trên PPF nhưng một nước đang bị lệch phần lợi ích (cố định Q=70TV nên lượng Vải trao đổi hơi ít/nhiều).`;
+      }
+    }
+
+    // ==================== CALC DẠNG 1: LTTĐ & LTSS ====================
+    let curAdv = null;
+    function loadAdvPreset(kind) {
+      if (kind === 'smith') curAdv = { title: 'Bài mẫu Slide 20 (Adam Smith — LTTĐ)', mode: 'prod', cA: 'Mỹ', cB: 'Anh', gX: 'Lúa mì (kg)', gY: 'Vải (m)', aX: 6, aY: 4, bX: 1, bY: 5, qX: 6, qY: 6 };
+      if (kind === 'ricardo') curAdv = { title: 'Bài mẫu Slide 26 (David Ricardo — LTSS)', mode: 'prod', cA: 'Mỹ', cB: 'Anh', gX: 'Lúa mì (kg)', gY: 'Vải (m)', aX: 6, aY: 4, bX: 1, bY: 2, qX: 6, qY: 6 };
+      if (kind === 'trap') curAdv = { title: 'Bài mẫu Slide 22 (Nhược điểm LTTĐ)', mode: 'prod', cA: 'Mỹ', cB: 'Anh', gX: 'Thép (tấn)', gY: 'Gạo (tấn)', aX: 10, aY: 30, bX: 1, bY: 20, qX: 10, qY: 60 };
+      if (kind === 'cost') curAdv = { title: 'Dạng bẫy: Đề cho GIỜ LAO ĐỘNG / 1 sản phẩm!', mode: 'cost', cA: 'Việt Nam', cB: 'Nhật', gX: 'Gạo (tấn)', gY: 'Ô tô (chiếc)', aX: 2, aY: 20, bX: 4, bY: 10, qX: 5, qY: 1 };
+      renderAdv();
+    }
+    function genRandomAdv() {
+      const mode = Math.random() < 0.7 ? 'prod' : 'cost';
+      const pairs = [['Mỹ','Anh'],['Việt Nam','Hàn Quốc'],['Đức','Pháp'],['Nhật','Thái Lan'],['Trung Quốc','Brazil']];
+      const goods = [['Lúa mì (kg)','Vải (m)'],['Gạo (tấn)','Thép (tấn)'],['Cà phê (kg)','Giày (đôi)'],['Rượu (lít)','Len (m)'],['Đường (kg)','Nhựa (kg)']];
+      const [cA, cB] = pick(pairs);
+      const [gX, gY] = pick(goods);
+      let aX, aY, bX, bY, ocA, ocB, qX = 4, qY = 4;
+      for (let attempt = 0; attempt < 200; attempt++) {
+        aX = randInt(2, 10); aY = randInt(2, 10); bX = randInt(1, 8); bY = randInt(1, 8);
+        ocA = mode === 'prod' ? aY / aX : aX / aY;
+        ocB = mode === 'prod' ? bY / bX : bX / bY;
+        if (Math.abs(ocA - ocB) < 0.45) continue;
+        const minOC = Math.min(ocA, ocB), maxOC = Math.max(ocA, ocB);
+        qX = randInt(2, 8);
+        qY = Math.max(1, Math.round(qX * ((minOC + maxOC) / 2) * 2) / 2);
+        if (qY / qX > minOC && qY / qX < maxOC) break;
+      }
+      if (!(qY / qX > Math.min(ocA, ocB) && qY / qX < Math.max(ocA, ocB))) {
+        aX = 6; aY = 4; bX = 1; bY = 3; qX = 4; qY = 5;
+      }
+      curAdv = { title: `Bài tập ngẫu nhiên (${mode === 'prod' ? 'Năng suất sp/giờ' : 'Chi phí giờ/sp'})`, mode, cA, cB, gX, gY, aX, aY, bX, bY, qX, qY };
+      renderAdv();
+    }
+    function solveAdv(d) {
+      const isProd = d.mode === 'prod';
+      const absX = d.aX === d.bX ? 'Không' : (isProd ? (d.aX > d.bX ? d.cA : d.cB) : (d.aX < d.bX ? d.cA : d.cB));
+      const absY = d.aY === d.bY ? 'Không' : (isProd ? (d.aY > d.bY ? d.cA : d.cB) : (d.aY < d.bY ? d.cA : d.cB));
+      const ocA = isProd ? d.aY / d.aX : d.aX / d.aY; // cost of 1 X in Y
+      const ocB = isProd ? d.bY / d.bX : d.bX / d.bY;
+      const compX = ocA < ocB ? d.cA : d.cB;
+      const compY = ocA < ocB ? d.cB : d.cA;
+      // Exporter of X vs Importer of X
+      const expIsA = ocA < ocB;
+      let gainExpY, gainImpY, gainExpH, gainImpH;
+      if (isProd) {
+        const axE = expIsA ? d.aX : d.bX, ayE = expIsA ? d.aY : d.bY;
+        const axI = expIsA ? d.bX : d.aX, ayI = expIsA ? d.bY : d.aY;
+        gainExpY = d.qY - d.qX * (ayE / axE);
+        gainExpH = gainExpY / ayE;
+        gainImpY = d.qX * (ayI / axI) - d.qY;
+        gainImpH = gainImpY / ayI;
+      } else {
+        const cxE = expIsA ? d.aX : d.bX, cyE = expIsA ? d.aY : d.bY;
+        const cxI = expIsA ? d.bX : d.aX, cyI = expIsA ? d.bY : d.aY;
+        gainExpH = d.qY * cyE - d.qX * cxE;
+        gainExpY = gainExpH / cyE;
+        gainImpH = d.qX * cxI - d.qY * cyI;
+        gainImpY = gainImpH / cyI;
+      }
+      return { absX, absY, ocA, ocB, compX, compY, expIsA, gainExpY, gainImpY, gainExpH, gainImpH, minOC: Math.min(ocA, ocB), maxOC: Math.max(ocA, ocB) };
+    }
+    function renderAdv() {
+      const d = curAdv;
+      const unitLabel = d.mode === 'prod' ? 'Số sản phẩm / 1 giờ LĐ (Năng suất)' : 'Số giờ LĐ / 1 sản phẩm (Chi phí)';
+      const nX = d.gX.split(' (')[0], nY = d.gY.split(' (')[0];
+      document.getElementById('adv-body').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-bold text-sm">${d.title}</div>
+          <span class="badge ${d.mode === 'prod' ? 'badge-pri' : 'badge-warn'}">${unitLabel}</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border border-[var(--border)] rounded-lg overflow-hidden">
+            <thead>
+              <tr class="bg-[var(--content)] text-left border-b border-[var(--border)]">
+                <th class="p-2.5 font-semibold">Sản phẩm</th>
+                <th class="p-2.5 font-semibold text-center">${d.cA}</th>
+                <th class="p-2.5 font-semibold text-center">${d.cB}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border)] tabular">
+              <tr><td class="p-2.5 font-medium">${d.gX}</td><td class="p-2.5 text-center font-bold">${d.aX}</td><td class="p-2.5 text-center font-bold">${d.bX}</td></tr>
+              <tr><td class="p-2.5 font-medium">${d.gY}</td><td class="p-2.5 text-center font-bold">${d.aY}</td><td class="p-2.5 text-center font-bold">${d.bY}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">Giả sử 2 nước trao đổi với nhau theo tỷ lệ: <strong>${d.qX} ${nX} = ${d.qY} ${nY}</strong>.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          <label class="space-y-1"><span class="text-[var(--muted-foreground)]">1. Nước có <strong>LTTĐ</strong> về ${nX}:</span>
+            <select id="in-adv-absx" class="input-field w-full"><option value="">-- Chọn --</option><option>${d.cA}</option><option>${d.cB}</option><option>Không</option></select>
+          </label>
+          <label class="space-y-1"><span class="text-[var(--muted-foreground)]">2. Nước có <strong>LTSS</strong> về ${nX} (sẽ XK ${nX}):</span>
+            <select id="in-adv-compx" class="input-field w-full"><option value="">-- Chọn --</option><option>${d.cA}</option><option>${d.cB}</option></select>
+          </label>
+          <label class="space-y-1"><span class="text-[var(--muted-foreground)]">3. CPCH của 1 ${nX} tại <strong>${d.cA}</strong> (bằng ? ${nY}):</span>
+            <input id="in-adv-oca" type="text" placeholder="VD: 0.67" class="input-field w-full tabular" />
+          </label>
+          <label class="space-y-1"><span class="text-[var(--muted-foreground)]">4. CPCH của 1 ${nX} tại <strong>${d.cB}</strong> (bằng ? ${nY}):</span>
+            <input id="in-adv-ocb" type="text" placeholder="VD: 2" class="input-field w-full tabular" />
+          </label>
+          <label class="space-y-1"><span class="text-[var(--muted-foreground)]">5. Lợi ích của nước XK ${nX} (tính bằng ${nY}):</span>
+            <input id="in-adv-gex" type="text" placeholder="VD: 2" class="input-field w-full tabular" />
+          </label>
+          <label class="space-y-1"><span class="text-[var(--muted-foreground)]">6. Lợi ích của nước NK ${nX} (tính bằng ${nY}):</span>
+            <input id="in-adv-gim" type="text" placeholder="VD: 6" class="input-field w-full tabular" />
+          </label>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button class="btn btn-primary" onclick="checkAdv()">✓ Chấm điểm</button>
+          <button class="btn btn-secondary" onclick="showAdvSol()">💡 Xem lời giải từng bước</button>
+        </div>
+        <div id="adv-result" class="hidden space-y-2"></div>
+      `;
+    }
+    function checkAdv() {
+      const s = solveAdv(curAdv);
+      const checks = [
+        { lbl: 'LTTĐ về ' + curAdv.gX.split(' (')[0], ok: document.getElementById('in-adv-absx').value === s.absX, ans: s.absX },
+        { lbl: 'LTSS về ' + curAdv.gX.split(' (')[0], ok: document.getElementById('in-adv-compx').value === s.compX, ans: s.compX },
+        { lbl: 'CPCH tại ' + curAdv.cA, ok: approxEq(document.getElementById('in-adv-oca').value, s.ocA, 0.08), ans: fmt(s.ocA) },
+        { lbl: 'CPCH tại ' + curAdv.cB, ok: approxEq(document.getElementById('in-adv-ocb').value, s.ocB, 0.08), ans: fmt(s.ocB) },
+        { lbl: 'Lợi ích nước XK', ok: approxEq(document.getElementById('in-adv-gex').value, s.gainExpY, 0.12), ans: fmt(s.gainExpY) },
+        { lbl: 'Lợi ích nước NK', ok: approxEq(document.getElementById('in-adv-gim').value, s.gainImpY, 0.12), ans: fmt(s.gainImpY) },
+      ];
+      const score = checks.filter(c => c.ok).length;
+      bumpStats(score === checks.length);
+      const box = document.getElementById('adv-result');
+      box.classList.remove('hidden');
+      box.innerHTML = `<div class="soft-box p-3 space-y-2 text-xs">
+        <div class="font-bold text-sm ${score===checks.length?'text-[var(--success)]':'text-[var(--warning)]'}">Bạn đúng ${score}/${checks.length} câu!</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
+          ${checks.map(c => `<div class="p-2 rounded border ${c.ok ? 'border-[var(--success)] text-[var(--success)]' : 'border-[var(--error)] text-[var(--error)]'}">${c.ok ? '✓' : '✗'} ${c.lbl}: <strong>${c.ans}</strong></div>`).join('')}
+        </div>
+      </div>`;
+    }
+    function showAdvSol() {
+      const d = curAdv, s = solveAdv(d);
+      const nX = d.gX.split(' (')[0], nY = d.gY.split(' (')[0];
+      const expC = s.compX, impC = s.compY;
+      const box = document.getElementById('adv-result');
+      box.classList.remove('hidden');
+      box.innerHTML = `<div class="soft-box p-3.5 space-y-2 text-xs sm:text-sm leading-relaxed">
+        <div class="font-bold text-[var(--primary)]">Lời giải từng bước (${d.mode === 'prod' ? 'Đề cho NĂNG SUẤT: lớn hơn = giỏi hơn' : 'Đề cho CHI PHÍ giờ/sp: nhỏ hơn = giỏi hơn'}):</div>
+        <p><strong>Bước 1 — Lợi thế tuyệt đối:</strong> ${nX}: <strong>${s.absX}</strong> (${d.aX} vs ${d.bX}) • ${nY}: <strong>${s.absY}</strong> (${d.aY} vs ${d.bY}). ${s.absX === s.absY && s.absX !== 'Không' ? '<span class="badge badge-warn">1 nước giỏi cả 2 → phải dùng LTSS (Ricardo)!</span>' : ''}</p>
+        <p><strong>Bước 2 — Chi phí cơ hội của 1 ${nX}:</strong><br>
+        • Tại ${d.cA}: 1 ${nX} = ${d.mode==='prod'?`${d.aY}/${d.aX}`:`${d.aX}/${d.aY}`} = <strong>${fmt(s.ocA)} ${nY}</strong><br>
+        • Tại ${d.cB}: 1 ${nX} = ${d.mode==='prod'?`${d.bY}/${d.bX}`:`${d.bX}/${d.bY}`} = <strong>${fmt(s.ocB)} ${nY}</strong></p>
+        <p><strong>Bước 3 — Mô thức thương mại:</strong> Vì ${fmt(s.minOC)} &lt; ${fmt(s.maxOC)}, <strong>${expC}</strong> có CPCH sản xuất ${nX} thấp hơn → <strong>${expC} XK ${nX}</strong>; <strong>${impC} XK ${nY}</strong>.</p>
+        <p><strong>Bước 4 — Khoảng tỷ lệ trao đổi cùng có lợi:</strong> <code>${fmt(s.minOC)} ${nY} &lt; 1 ${nX} &lt; ${fmt(s.maxOC)} ${nY}</code> (tỷ lệ đề bài: 1 ${nX} = ${fmt(d.qY/d.qX)} ${nY} → hợp lệ!).</p>
+        <p><strong>Bước 5 — Lợi ích khi trao đổi ${d.qX} ${nX} = ${d.qY} ${nY}:</strong><br>
+        • <strong>${expC} (XK ${nX}):</strong> Nếu tự đổi trong nước chỉ được ${fmt(d.qX * s.minOC)} ${nY}, ra quốc tế thu về ${d.qY} ${nY} → Lợi <strong>${fmt(s.gainExpY)} ${nY}</strong> (≈ <strong>${fmt(s.gainExpH)} giờ LĐ</strong>).<br>
+        • <strong>${impC} (NK ${nX}):</strong> Nếu tự SX ${d.qX} ${nX} phải mất ${fmt(d.qX * s.maxOC)} ${nY}, mua quốc tế chỉ trả ${d.qY} ${nY} → Lợi <strong>${fmt(s.gainImpY)} ${nY}</strong> (≈ <strong>${fmt(s.gainImpH)} giờ LĐ</strong>).</p>
+      </div>`;
+    }
+
+    // ==================== CALC DẠNG 2: PPF HABERLER ====================
+    let curPpfEx = null;
+    function loadPpfExPreset(kind) {
+      if (kind === 'slide') curPpfEx = { title: 'Bài mẫu Slide 35–37 (Nhật – Anh)', cA: 'Nhật', cB: 'Anh', gX: 'TV', gY: 'Vải', maxXA: 180, maxYA: 120, maxXB: 60, maxYB: 120, preXA: 90, preYA: 60, preXB: 40, preYB: 40, exX: 70, exY: 70 };
+      else curPpfEx = { title: 'Bài mẫu (Việt Nam – Hàn Quốc)', cA: 'Việt Nam', cB: 'Hàn Quốc', gX: 'Gạo', gY: 'Điện thoại', maxXA: 200, maxYA: 100, maxXB: 80, maxYB: 160, preXA: 100, preYA: 50, preXB: 40, preYB: 80, exX: 90, exY: 75 };
+      renderPpfEx();
+    }
+    function genRandomPpfEx() {
+      const pairs = [['Nhật','Anh'],['Việt Nam','Đức'],['Mỹ','Brazil'],['Hàn Quốc','Thái Lan']];
+      const goods = [['TV','Vải'],['Gạo','Máy tính'],['Cà phê','Ô tô'],['Thép','Lúa mì']];
+      const [cA, cB] = pick(pairs), [gX, gY] = pick(goods);
+      const maxXA = randInt(12, 20) * 10, maxYA = randInt(8, 12) * 10;
+      const maxXB = randInt(4, 8) * 10, maxYB = randInt(12, 18) * 10;
+      const ocA = maxYA / maxXA, ocB = maxYB / maxXB;
+      if (Math.abs(ocA - ocB) < 0.5) return genRandomPpfEx();
+      const preXA = maxXA / 2, preYA = maxYA / 2, preXB = maxXB / 2, preYB = maxYB / 2;
+      const minOC = Math.min(ocA, ocB), maxOC = Math.max(ocA, ocB);
+      const p = (minOC + maxOC) / 2;
+      const exX = Math.round((maxXA * 0.45) / 5) * 5;
+      const exY = Math.round((exX * p) / 5) * 5;
+      if (exY >= maxYB || exX >= maxXA) return genRandomPpfEx();
+      curPpfEx = { title: 'Bài tập ngẫu nhiên PPF (Haberler)', cA, cB, gX, gY, maxXA, maxYA, maxXB, maxYB, preXA, preYA, preXB, preYB, exX, exY };
+      renderPpfEx();
+    }
+    function renderPpfEx() {
+      const d = curPpfEx;
+      const ocXA = d.maxYA / d.maxXA, ocXB = d.maxYB / d.maxXB;
+      const expX = ocXA < ocXB ? d.cA : d.cB;
+      const totalPreX = d.preXA + d.preXB, totalPreY = d.preYA + d.preYB;
+      const totalPostX = expX === d.cA ? d.maxXA : d.maxXB;
+      const totalPostY = expX === d.cA ? d.maxYB : d.maxYA;
+      document.getElementById('ppf-ex-body').innerHTML = `
+        <div class="font-bold text-sm">${d.title}</div>
+        <div class="soft-box p-3 text-xs sm:text-sm space-y-1">
+          <div>• Đường PPF tuyến tính của <strong>${d.cA}</strong> nối 2 điểm: <strong>(${d.maxXA} ${d.gX}, 0 ${d.gY})</strong> và <strong>(0 ${d.gX}, ${d.maxYA} ${d.gY})</strong>. Trước TM tiêu dùng tại <strong>(${d.preXA} ${d.gX}, ${d.preYA} ${d.gY})</strong>.</div>
+          <div>• Đường PPF tuyến tính của <strong>${d.cB}</strong> nối 2 điểm: <strong>(${d.maxXB} ${d.gX}, 0 ${d.gY})</strong> và <strong>(0 ${d.gX}, ${d.maxYB} ${d.gY})</strong>. Trước TM tiêu dùng tại <strong>(${d.preXB} ${d.gX}, ${d.preYB} ${d.gY})</strong>.</div>
+          <div>• Sau CMH hoàn toàn, 2 nước trao đổi <strong>${d.exX} ${d.gX} lấy ${d.exY} ${d.gY}</strong>.</div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <label class="space-y-1"><span class="text-[var(--muted-foreground)]">1. CPCH 1 ${d.gX} tại ${d.cA} (? ${d.gY}):</span><input id="in-p-oca" class="input-field w-full tabular" placeholder="VD: 0.67"/></label>
+          <label class="space-y-1"><span class="text-[var(--muted-foreground)]">2. CPCH 1 ${d.gX} tại ${d.cB} (? ${d.gY}):</span><input id="in-p-ocb" class="input-field w-full tabular" placeholder="VD: 2"/></label>
+          <label class="space-y-1"><span class="text-[var(--muted-foreground)]">3. SL <strong>${d.gX}</strong> TG tăng thêm sau CMH:</span><input id="in-p-dx" class="input-field w-full tabular" placeholder="VD: 50"/></label>
+          <label class="space-y-1"><span class="text-[var(--muted-foreground)]">4. SL <strong>${d.gY}</strong> TG tăng thêm sau CMH:</span><input id="in-p-dy" class="input-field w-full tabular" placeholder="VD: 20"/></label>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button class="btn btn-primary" onclick="checkPpfEx()">✓ Chấm điểm</button>
+          <button class="btn btn-secondary" onclick="showPpfExSol()">💡 Xem bảng lời giải đầy đủ</button>
+        </div>
+        <div id="ppf-ex-res" class="hidden"></div>
+      `;
+    }
+    function checkPpfEx() {
+      const d = curPpfEx;
+      const ocXA = d.maxYA / d.maxXA, ocXB = d.maxYB / d.maxXB;
+      const expX = ocXA < ocXB ? d.cA : d.cB;
+      const dx = (expX === d.cA ? d.maxXA : d.maxXB) - (d.preXA + d.preXB);
+      const dy = (expX === d.cA ? d.maxYB : d.maxYA) - (d.preYA + d.preYB);
+      const checks = [
+        { lbl: `CPCH 1 ${d.gX} tại ${d.cA}`, ok: approxEq(document.getElementById('in-p-oca').value, ocXA, 0.08), ans: fmt(ocXA) },
+        { lbl: `CPCH 1 ${d.gX} tại ${d.cB}`, ok: approxEq(document.getElementById('in-p-ocb').value, ocXB, 0.08), ans: fmt(ocXB) },
+        { lbl: `TG tăng thêm ${d.gX}`, ok: approxEq(document.getElementById('in-p-dx').value, dx, 0.5), ans: `${dx >= 0 ? '+' : ''}${dx}` },
+        { lbl: `TG tăng thêm ${d.gY}`, ok: approxEq(document.getElementById('in-p-dy').value, dy, 0.5), ans: `${dy >= 0 ? '+' : ''}${dy}` },
+      ];
+      const sc = checks.filter(c => c.ok).length;
+      bumpStats(sc === 4);
+      const box = document.getElementById('ppf-ex-res');
+      box.classList.remove('hidden');
+      box.innerHTML = `<div class="soft-box p-3 text-xs space-y-2"><div class="font-bold text-sm">Bạn đúng ${sc}/4 câu!</div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1.5">${checks.map(c=>`<div class="p-2 rounded border ${c.ok?'border-[var(--success)] text-[var(--success)]':'border-[var(--error)] text-[var(--error)]'}">${c.ok?'✓':'✗'} ${c.lbl}: <strong>${c.ans}</strong></div>`).join('')}</div></div>`;
+    }
+    function showPpfExSol() {
+      const d = curPpfEx;
+      const ocXA = d.maxYA / d.maxXA, ocXB = d.maxYB / d.maxXB;
+      const aExpX = ocXA < ocXB;
+      const postA = aExpX ? [d.maxXA - d.exX, d.exY] : [d.exX, d.maxYA - d.exY];
+      const postB = aExpX ? [d.exX, d.maxYB - d.exY] : [d.maxXB - d.exX, d.exY];
+      const box = document.getElementById('ppf-ex-res');
+      box.classList.remove('hidden');
+      box.innerHTML = `<div class="soft-box p-3 text-xs sm:text-sm space-y-2 overflow-x-auto">
+        <div class="font-bold text-[var(--primary)]">Bảng tổng kết giống hệt Slide 37:</div>
+        <p class="text-xs">CPCH 1 ${d.gX}: ${d.cA} = <strong>${fmt(ocXA)} ${d.gY}</strong> • ${d.cB} = <strong>${fmt(ocXB)} ${d.gY}</strong> → <strong>${aExpX ? d.cA : d.cB}</strong> có LTSS ${d.gX}, <strong>${aExpX ? d.cB : d.cA}</strong> có LTSS ${d.gY}.</p>
+        <table class="w-full text-xs border border-[var(--border)] tabular">
+          <thead class="bg-[var(--card)]"><tr><th class="p-2 text-left">Quốc gia</th><th class="p-2">Trước TM</th><th class="p-2">SX sau CMH</th><th class="p-2">Tiêu dùng sau TM</th><th class="p-2">Lợi ích ròng</th></tr></thead>
+          <tbody class="divide-y divide-[var(--card-border)]">
+            <tr><td class="p-2 font-semibold">${d.cA}</td><td class="p-2 text-center">${d.preXA} ${d.gX}, ${d.preYA} ${d.gY}</td><td class="p-2 text-center">${aExpX?`${d.maxXA} ${d.gX}, 0 ${d.gY}`:`0 ${d.gX}, ${d.maxYA} ${d.gY}`}</td><td class="p-2 text-center">${postA[0]} ${d.gX}, ${postA[1]} ${d.gY}</td><td class="p-2 text-center font-bold text-[var(--success)]">${postA[0]-d.preXA>=0?'+':''}${postA[0]-d.preXA} ${d.gX}, ${postA[1]-d.preYA>=0?'+':''}${postA[1]-d.preYA} ${d.gY}</td></tr>
+            <tr><td class="p-2 font-semibold">${d.cB}</td><td class="p-2 text-center">${d.preXB} ${d.gX}, ${d.preYB} ${d.gY}</td><td class="p-2 text-center">${!aExpX?`${d.maxXB} ${d.gX}, 0 ${d.gY}`:`0 ${d.gX}, ${d.maxYB} ${d.gY}`}</td><td class="p-2 text-center">${postB[0]} ${d.gX}, ${postB[1]} ${d.gY}</td><td class="p-2 text-center font-bold text-[var(--success)]">${postB[0]-d.preXB>=0?'+':''}${postB[0]-d.preXB} ${d.gX}, ${postB[1]-d.preYB>=0?'+':''}${postB[1]-d.preYB} ${d.gY}</td></tr>
+            <tr class="font-bold bg-[var(--card)]"><td class="p-2">Thế giới</td><td class="p-2 text-center">${d.preXA+d.preXB} ${d.gX}, ${d.preYA+d.preYB} ${d.gY}</td><td class="p-2 text-center">${postA[0]+postB[0]} ${d.gX}, ${postA[1]+postB[1]} ${d.gY}</td><td class="p-2 text-center">${postA[0]+postB[0]} ${d.gX}, ${postA[1]+postB[1]} ${d.gY}</td><td class="p-2 text-center text-[var(--primary)]">+${postA[0]+postB[0]-d.preXA-d.preXB} ${d.gX}, +${postA[1]+postB[1]-d.preYA-d.preYB} ${d.gY}</td></tr>
+          </tbody>
+        </table>
+      </div>`;
+    }
+
+    // ==================== CALC DẠNG 3: TARIFF ====================
+    let curTarEx = null;
+    function loadTariffExPreset(kind) {
+      if (kind === 'easy') curTarEx = { title: 'Bài tập cơ bản (Thuế số lượng)', s0: 0, s1: 1, d0: 100, d1: 1, pw: 20, tType: 'spec', tVal: 10 };
+      else curTarEx = { title: 'Bài tập nâng cao (Thuế % giá trị)', s0: 10, s1: 2, d0: 160, d1: 2, pw: 20, tType: 'pct', tVal: 25 };
+      renderTariffEx();
+    }
+    function genRandomTariffEx() {
+      const s1 = pick([1, 2, 3]), d1 = pick([1, 2, 3]);
+      const s0 = pick([0, 10, 20]);
+      const pw = pick([10, 20, 30]);
+      const pAut = pw + randInt(16, 30);
+      const d0 = Math.round(s0 + (s1 + d1) * pAut);
+      const tType = Math.random() < 0.65 ? 'spec' : 'pct';
+      let tVal;
+      if (tType === 'spec') tVal = pick([4, 6, 8, 10, 12]);
+      else tVal = pick([20, 25, 30, 40, 50]);
+      const t = tType === 'spec' ? tVal : pw * tVal / 100;
+      if (pw + t >= pAut - 2) return genRandomTariffEx();
+      curTarEx = { title: `Bài tập ngẫu nhiên (${tType==='spec'?'Thuế số lượng':'Thuế % giá trị'})`, s0, s1, d0, d1, pw, tType, tVal };
+      renderTariffEx();
+    }
+    function solveTariffEx(d) {
+      const t = d.tType === 'spec' ? d.tVal : d.pw * d.tVal / 100;
+      const pt = d.pw + t;
+      const s1 = d.s0 + d.s1 * d.pw, d1 = d.d0 - d.d1 * d.pw, m1 = d1 - s1;
+      const s2 = d.s0 + d.s1 * pt, d2 = d.d0 - d.d1 * pt, m2 = d2 - s2;
+      const a = ((s1 + s2) / 2) * t;
+      const b = 0.5 * (s2 - s1) * t;
+      const c = m2 * t;
+      const dd = 0.5 * (d1 - d2) * t;
+      const dcs = -(a + b + c + dd);
+      const wl = -(b + dd);
+      return { t, pt, s1, d1, m1, s2, d2, m2, a, b, c, d: dd, dcs, wl };
+    }
+    function renderTariffEx() {
+      const d = curTarEx;
+      const tDesc = d.tType === 'spec' ? `<strong>$${d.tVal} / sản phẩm</strong>` : `<strong>${d.tVal}%</strong> giá nhập khẩu`;
+      document.getElementById('tariff-ex-body').innerHTML = `
+        <div class="font-bold text-sm">${d.title}</div>
+        <div class="soft-box p-3 text-xs sm:text-sm space-y-1">
+          <div>Một quốc gia nhỏ có hàm cung nội địa <code>Qs = ${d.s0 > 0 ? `${d.s0} + ` : ''}${d.s1 === 1 ? '' : d.s1}P</code> và hàm cầu nội địa <code>Qd = ${d.d0} − ${d.d1 === 1 ? '' : d.d1}P</code>.</div>
+          <div>Giá thế giới <code>Pw = $${d.pw}</code>. Chính phủ đánh thuế nhập khẩu ${tDesc}. Hãy tính các chỉ tiêu sau:</div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+          <label class="space-y-1"><span class="text-[var(--muted-foreground)]">NK trước thuế (M₁)</span><input id="in-tr-m1" class="input-field w-full tabular" placeholder="?"/></label>
+          <label class="space-y-1"><span class="text-[var(--muted-foreground)]">Giá sau thuế (Pt)</span><input id="in-tr-pt" class="input-field w-full tabular" placeholder="?"/></label>
+          <label class="space-y-1"><span class="text-[var(--muted-foreground)]">NK sau thuế (M₂)</span><input id="in-tr-m2" class="input-field w-full tabular" placeholder="?"/></label>
+          <label class="space-y-1"><span class="text-[var(--muted-foreground)]">ΔPS (vùng a, dương)</span><input id="in-tr-a" class="input-field w-full tabular" placeholder="?"/></label>
+          <label class="space-y-1"><span class="text-[var(--muted-foreground)]">ΔTR Chính phủ (vùng c)</span><input id="in-tr-c" class="input-field w-full tabular" placeholder="?"/></label>
+          <label class="space-y-1"><span class="text-[var(--muted-foreground)]">ΔCS (ghi số âm, VD: -750)</span><input id="in-tr-cs" class="input-field w-full tabular" placeholder="-?"/></label>
+          <label class="space-y-1"><span class="text-[var(--muted-foreground)]">b + d (độ lớn mất không)</span><input id="in-tr-wl" class="input-field w-full tabular" placeholder="?"/></label>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button class="btn btn-primary" onclick="checkTariffEx()">✓ Chấm điểm</button>
+          <button class="btn btn-secondary" onclick="showTariffExSol()">💡 Xem lời giải từng bước</button>
+        </div>
+        <div id="tariff-ex-res" class="hidden"></div>
+      `;
+    }
+    function checkTariffEx() {
+      const s = solveTariffEx(curTarEx);
+      const checks = [
+        { lbl: 'NK₁', ok: approxEq(document.getElementById('in-tr-m1').value, s.m1, 0.2), ans: fmt(s.m1) },
+        { lbl: 'Pt', ok: approxEq(document.getElementById('in-tr-pt').value, s.pt, 0.1), ans: fmt(s.pt) },
+        { lbl: 'NK₂', ok: approxEq(document.getElementById('in-tr-m2').value, s.m2, 0.2), ans: fmt(s.m2) },
+        { lbl: 'a (ΔPS)', ok: approxEq(document.getElementById('in-tr-a').value, s.a, 0.5), ans: fmt(s.a) },
+        { lbl: 'c (ΔTR)', ok: approxEq(document.getElementById('in-tr-c').value, s.c, 0.5), ans: fmt(s.c) },
+        { lbl: 'ΔCS', ok: approxEq(document.getElementById('in-tr-cs').value, s.dcs, 0.5) || approxEq(document.getElementById('in-tr-cs').value, -s.dcs, 0.5), ans: fmt(s.dcs) },
+        { lbl: 'b + d (mất không)', ok: approxEq(document.getElementById('in-tr-wl').value, s.b + s.d, 0.5), ans: fmt(s.b + s.d) },
+      ];
+      const sc = checks.filter(c => c.ok).length;
+      bumpStats(sc === checks.length);
+      const box = document.getElementById('tariff-ex-res');
+      box.classList.remove('hidden');
+      box.innerHTML = `<div class="soft-box p-3 text-xs space-y-2"><div class="font-bold text-sm">Bạn đúng ${sc}/${checks.length} ô!</div><div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">${checks.map(c=>`<div class="p-2 rounded border ${c.ok?'border-[var(--success)] text-[var(--success)]':'border-[var(--error)] text-[var(--error)]'}">${c.ok?'✓':'✗'} ${c.lbl}: <strong>${c.ans}</strong></div>`).join('')}</div></div>`;
+    }
+    function showTariffExSol() {
+      const d = curTarEx, s = solveTariffEx(d);
+      const box = document.getElementById('tariff-ex-res');
+      box.classList.remove('hidden');
+      box.innerHTML = `<div class="soft-box p-3.5 text-xs sm:text-sm space-y-1.5 tabular">
+        <div class="font-bold text-[var(--primary)]">Lời giải từng bước:</div>
+        <p>1. <strong>Trước thuế (Pw = $${d.pw}):</strong> S₁ = ${fmt(s.s1)}, D₁ = ${fmt(s.d1)} → <strong>NK₁ = ${fmt(s.m1)}</strong>.</p>
+        <p>2. <strong>Sau thuế:</strong> t = $${fmt(s.t)} → Pt = $${d.pw} + $${fmt(s.t)} = <strong>$${fmt(s.pt)}</strong> → S₂ = ${fmt(s.s2)}, D₂ = ${fmt(s.d2)} → <strong>NK₂ = ${fmt(s.m2)}</strong>.</p>
+        <p>3. <strong>a (ΔPS):</strong> ((S₁ + S₂) / 2) × t = ((${fmt(s.s1)} + ${fmt(s.s2)}) / 2) × ${fmt(s.t)} = <strong>+${fmt(s.a)}</strong>.</p>
+        <p>4. <strong>b (lệch lạc SX):</strong> ½ × (S₂ − S₁) × t = ½ × ${fmt(s.s2 - s.s1)} × ${fmt(s.t)} = <strong>${fmt(s.b)}</strong>.</p>
+        <p>5. <strong>c (ΔTR Chính phủ):</strong> NK₂ × t = ${fmt(s.m2)} × ${fmt(s.t)} = <strong>+${fmt(s.c)}</strong>.</p>
+        <p>6. <strong>d (lệch lạc TD):</strong> ½ × (D₁ − D₂) × t = ½ × ${fmt(s.d1 - s.d2)} × ${fmt(s.t)} = <strong>${fmt(s.d)}</strong>.</p>
+        <p>7. <strong>ΔCS:</strong> −(a + b + c + d) = <strong>${fmt(s.dcs)}</strong> • <strong>Phúc lợi ròng (WL):</strong> −(b + d) = <strong>${fmt(s.wl)}</strong>.</p>
+      </div>`;
+    }
+
+    // ==================== CALC DẠNG 4: AVE & TRQ ====================
+    let curAve = null;
+    function loadAvePreset(kind) {
+      if (kind === 'beef') curAve = { type: 'ave', title: 'Bài mẫu Slide 64 (Thịt bò)', item: 'thịt bò (kg)', p1: 10, spec: 2, p2: 12.5 };
+      else if (kind === 'watch') curAve = { type: 'ave', title: 'Bài mẫu Slide 65 (Đồng hồ & Lạm phát)', item: 'đồng hồ thường', p1: 100, spec: 10, p2: 200 };
+      else curAve = { type: 'trq', title: 'Bài mẫu Slide 81 (Hạn ngạch thuế quan — TRQ)', item: 'muối (tấn)', quota: 500, rIn: 0, rOut: 60, price: 100, qty: 700 };
+      renderAve();
+    }
+    function genRandomAve() {
+      if (Math.random() < 0.65) {
+        const items = [['gạo (kg)',10,20],['cà phê (kg)',8,16],['rượu vang (chai)',20,30],['giày da (đôi)',50,80]];
+        const [item, pMin, pMax] = pick(items);
+        const p1 = randInt(pMin, pMax);
+        const spec = randInt(2, Math.max(3, Math.floor(p1 * 0.35)));
+        const p2 = p1 + pick([5, 10, 20]);
+        curAve = { type: 'ave', title: 'Bài tập ngẫu nhiên: AVE & Tác động Lạm phát', item, p1, spec, p2 };
+      } else {
+        const items = [['thuốc lá',28.7,98.3],['muối',0,60],['bông',0,16],['đường',25,80]];
+        const [item, rIn, rOut] = pick(items);
+        const quota = pick([100, 200, 500]);
+        const qty = quota + pick([50, 100, 200, 300]);
+        const price = pick([50, 100, 200]);
+        curAve = { type: 'trq', title: 'Bài tập ngẫu nhiên: Tính thuế Hạn ngạch thuế quan (TRQ)', item, quota, rIn, rOut, price, qty };
+      }
+      renderAve();
+    }
+    function renderAve() {
+      const d = curAve;
+      if (d.type === 'ave') {
+        document.getElementById('ave-ex-body').innerHTML = `
+          <div class="font-bold text-sm">${d.title}</div>
+          <div class="soft-box p-3 text-xs sm:text-sm">Quốc gia A áp thuế quan số lượng là <strong>$${d.spec} / 1 ${d.item}</strong>. Ban đầu giá nhập khẩu là <strong>$${d.p1}</strong>. Sau một thời gian lạm phát, giá tăng lên <strong>$${d.p2}</strong>.</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <label class="space-y-1"><span class="text-[var(--muted-foreground)]">1. Mức thuế tương đương giá trị AVE ban đầu (%)</span><input id="in-ave-1" class="input-field w-full tabular" placeholder="VD: 20"/></label>
+            <label class="space-y-1"><span class="text-[var(--muted-foreground)]">2. Mức AVE sau khi giá tăng lên $${d.p2} (%)</span><input id="in-ave-2" class="input-field w-full tabular" placeholder="VD: 16"/></label>
+          </div>
+          <div class="flex flex-wrap gap-2"><button class="btn btn-primary" onclick="checkAve()">✓ Chấm điểm</button><button class="btn btn-secondary" onclick="showAveSol()">💡 Xem lời giải</button></div>
+          <div id="ave-res" class="hidden"></div>
+        `;
+      } else {
+        document.getElementById('ave-ex-body').innerHTML = `
+          <div class="font-bold text-sm">${d.title}</div>
+          <div class="soft-box p-3 text-xs sm:text-sm">Mặt hàng <strong>${d.item}</strong> áp dụng TRQ: hạn ngạch <strong>${d.quota} tấn</strong>, thuế trong hạn ngạch <strong>${d.rIn}%</strong>, thuế ngoài hạn ngạch <strong>${d.rOut}%</strong>. Một DN nhập khẩu tổng cộng <strong>${d.qty} tấn</strong> với đơn giá <strong>$${d.price}/tấn</strong>. Tính tổng tiền thuế NK phải nộp!</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <label class="space-y-1"><span class="text-[var(--muted-foreground)]">1. Thuế phần trong hạn ngạch ($)</span><input id="in-trq-1" class="input-field w-full tabular"/></label>
+            <label class="space-y-1"><span class="text-[var(--muted-foreground)]">2. Thuế phần vượt hạn ngạch ($)</span><input id="in-trq-2" class="input-field w-full tabular"/></label>
+            <label class="space-y-1"><span class="text-[var(--muted-foreground)]">3. Tổng thuế phải nộp ($)</span><input id="in-trq-tot" class="input-field w-full tabular"/></label>
+          </div>
+          <div class="flex flex-wrap gap-2"><button class="btn btn-primary" onclick="checkAve()">✓ Chấm điểm</button><button class="btn btn-secondary" onclick="showAveSol()">💡 Xem lời giải</button></div>
+          <div id="ave-res" class="hidden"></div>
+        `;
+      }
+    }
+    function checkAve() {
+      const d = curAve;
+      const box = document.getElementById('ave-res');
+      box.classList.remove('hidden');
+      if (d.type === 'ave') {
+        const a1 = (d.spec / d.p1) * 100, a2 = (d.spec / d.p2) * 100;
+        const ok1 = approxEq(document.getElementById('in-ave-1').value, a1, 0.2);
+        const ok2 = approxEq(document.getElementById('in-ave-2').value, a2, 0.2);
+        bumpStats(ok1 && ok2);
+        box.innerHTML = `<div class="soft-box p-3 text-xs space-y-1"><div class="font-bold">Kết quả: ${(ok1?1:0)+(ok2?1:0)}/2 đúng</div><div>${ok1?'✓':'✗'} AVE ban đầu = <strong>${fmt(a1)}%</strong> • ${ok2?'✓':'✗'} AVE sau lạm phát = <strong>${fmt(a2)}%</strong></div></div>`;
+      } else {
+        const t1 = d.quota * d.price * d.rIn / 100;
+        const t2 = (d.qty - d.quota) * d.price * d.rOut / 100;
+        const tot = t1 + t2;
+        const ok1 = approxEq(document.getElementById('in-trq-1').value, t1, 1);
+        const ok2 = approxEq(document.getElementById('in-trq-2').value, t2, 1);
+        const ok3 = approxEq(document.getElementById('in-trq-tot').value, tot, 1);
+        bumpStats(ok1 && ok2 && ok3);
+        box.innerHTML = `<div class="soft-box p-3 text-xs space-y-1"><div class="font-bold">Kết quả: ${(ok1?1:0)+(ok2?1:0)+(ok3?1:0)}/3 đúng</div><div>${ok1?'✓':'✗'} Trong hạn ngạch: <strong>$${fmt(t1)}</strong> • ${ok2?'✓':'✗'} Ngoài hạn ngạch: <strong>$${fmt(t2)}</strong> • ${ok3?'✓':'✗'} Tổng: <strong>$${fmt(tot)}</strong></div></div>`;
+      }
+    }
+    function showAveSol() {
+      const d = curAve;
+      const box = document.getElementById('ave-res');
+      box.classList.remove('hidden');
+      if (d.type === 'ave') {
+        const a1 = (d.spec / d.p1) * 100, a2 = (d.spec / d.p2) * 100;
+        box.innerHTML = `<div class="soft-box p-3 text-xs sm:text-sm space-y-1 tabular">
+          <div>• Ban đầu: <code>AVE₁ = (${d.spec} / ${d.p1}) × 100% = <strong>${fmt(a1)}%</strong></code></div>
+          <div>• Sau lạm phát: <code>AVE₂ = (${d.spec} / ${d.p2}) × 100% = <strong>${fmt(a2)}%</strong></code></div>
+          <div class="text-xs text-[var(--muted-foreground)]">→ <strong>Bài học (Slide 66):</strong> Khi giá tăng do lạm phát, mức bảo hộ thực tế của <em>thuế số lượng</em> bị <strong>giảm sút</strong> (từ ${fmt(a1)}% xuống ${fmt(a2)}%), nên <em>thuế giá trị (%)</em> bảo vệ sản xuất nội địa ổn định hơn!</div>
+        </div>`;
+      } else {
+        const over = d.qty - d.quota;
+        const t1 = d.quota * d.price * d.rIn / 100;
+        const t2 = over * d.price * d.rOut / 100;
+        box.innerHTML = `<div class="soft-box p-3 text-xs sm:text-sm space-y-1 tabular">
+          <div>• Phần trong hạn ngạch (${d.quota} tấn × $${d.price} × ${d.rIn}%) = <strong>$${fmt(t1)}</strong></div>
+          <div>• Phần vượt hạn ngạch (${over} tấn × $${d.price} × ${d.rOut}%) = <strong>$${fmt(t2)}</strong></div>
+          <div>• Tổng thuế NK phải nộp = $${fmt(t1)} + $${fmt(t2)} = <strong>$${fmt(t1+t2)}</strong></div>
+        </div>`;
+      }
+    }
+
+    // ==================== TAB 5: CASES ====================
+    const CASE_DATA = {
+      gats: {
+        opts: ['Mode 1 (Qua biên giới)', 'Mode 2 (Tiêu dùng ngoài LT)', 'Mode 3 (Hiện diện TM)', 'Mode 4 (Hiện diện thể nhân)'],
+        items: [
+          { id:'g1', q:'Sinh viên Việt Nam mua khóa học tiếng Anh online trực tiếp từ một trường ở Anh.', a:'Mode 1 (Qua biên giới)', ex:'Cả người dạy và người học không di chuyển qua biên giới; chỉ dịch vụ đi qua internet.' },
+          { id:'g2', q:'Khách du lịch Hàn Quốc bay sang Đà Nẵng nghỉ dưỡng 5 ngày.', a:'Mode 2 (Tiêu dùng ngoài LT)', ex:'Người tiêu dùng (khách du lịch) sang nước cung cấp dịch vụ để sử dụng.' },
+          { id:'g3', q:'Ngân hàng Shinhan (Hàn Quốc) mở chi nhánh hoạt động tại Hà Nội.', a:'Mode 3 (Hiện diện TM)', ex:'Tổ chức/DN thiết lập sự hiện diện thương mại (chi nhánh/công ty con) ở nước ngoài.' },
+          { id:'g4', q:'Một giáo sư người Mỹ sang Việt Nam giảng dạy ngắn hạn 1 học kỳ.', a:'Mode 4 (Hiện diện thể nhân)', ex:'Cá nhân trực tiếp di chuyển tạm thời sang nước khác để cung cấp dịch vụ.' },
+          { id:'g5', q:'Công ty luật ở Singapore tư vấn hợp đồng qua điện thoại và email cho DN Việt Nam.', a:'Mode 1 (Qua biên giới)', ex:'Ví dụ trực tiếp trên Slide 9: tư vấn luật qua điện thoại.' },
+          { id:'g6', q:'Một bệnh nhân Việt Nam sang Singapore để phẫu thuật và điều trị.', a:'Mode 2 (Tiêu dùng ngoài LT)', ex:'Người mua dịch vụ y tế ra nước ngoài tiêu dùng.' },
+          { id:'g7', q:'Bệnh viện quốc tế của Nhật Bản đầu tư xây phòng khám tại TP.HCM.', a:'Mode 3 (Hiện diện TM)', ex:'Cơ sở pháp nhân nước ngoài mở hiện diện thương mại tại VN.' },
+          { id:'g8', q:'Kỹ sư phần mềm Ấn Độ bay sang Đức làm việc 6 tháng theo dự án cho khách hàng.', a:'Mode 4 (Hiện diện thể nhân)', ex:'Thể nhân (cá nhân) di chuyển sang cung cấp dịch vụ trực tiếp.' },
+        ]
+      },
+      tbtsps: {
+        opts: ['TBT (Rào cản kỹ thuật)', 'SPS (Vệ sinh dịch tễ)'],
+        items: [
+          { id:'t1', q:'Quy định kích cỡ chuẩn và hình dáng chai nước Aquafina để dễ xếp thùng & dán nhãn.', a:'TBT (Rào cản kỹ thuật)', ex:'Ví dụ Slide 93: kích thước, hình dáng, nhãn mác thuộc TBT.' },
+          { id:'t2', q:'Yêu cầu vỏ chai nước uống phải làm từ vật liệu an toàn và không còn dư lượng chất diệt khuẩn.', a:'SPS (Vệ sinh dịch tễ)', ex:'Ví dụ Slide 93: bảo vệ sức khỏe con người khỏi hóa chất/độc tố → SPS.' },
+          { id:'t3', q:'Yêu cầu in hình ảnh cảnh báo tác hại của thuốc lá trên bao bì thuốc lá (Slide 94).', a:'TBT (Rào cản kỹ thuật)', ex:'Đây là yêu cầu về nhãn mác/bao bì nhằm cảnh báo người tiêu dùng (không trực tiếp kiểm soát mầm bệnh/phụ gia thực phẩm theo phạm vi SPS).' },
+          { id:'t4', q:'EU giới hạn mức dư lượng thuốc trừ sâu (MRL) tối đa trong thanh long xuất khẩu của Việt Nam.', a:'SPS (Vệ sinh dịch tễ)', ex:'Kiểm soát dư lượng thuốc bảo vệ thực vật để bảo vệ sức khỏe người ăn → SPS.' },
+          { id:'t5', q:'Quy định điện áp ổ cắm điện tử nhập khẩu vào Mỹ phải là 110V và đạt chuẩn UL.', a:'TBT (Rào cản kỹ thuật)', ex:'Thông số kỹ thuật vật lý/tiêu chuẩn sản phẩm công nghiệp → TBT.' },
+          { id:'t6', q:'Cấm nhập khẩu thịt lợn từ quốc gia đang bùng phát dịch tả lợn châu Phi.', a:'SPS (Vệ sinh dịch tễ)', ex:'Ngăn chặn dịch bệnh động vật lây lan qua biên giới → SPS.' },
+          { id:'t7', q:'Bắt buộc dán nhãn năng lượng (mấy sao tiết kiệm điện) trên máy lạnh nhập khẩu.', a:'TBT (Rào cản kỹ thuật)', ex:'Quy định dán nhãn thông tin kỹ thuật & hiệu suất năng lượng → TBT.' },
+          { id:'t8', q:'Yêu cầu chiếu xạ diệt ruồi đục quả đối với xoài tươi xuất khẩu sang Úc.', a:'SPS (Vệ sinh dịch tễ)', ex:'Biện pháp kiểm dịch thực vật chống sâu bệnh ngoại lai → SPS.' },
+          { id:'t9', q:'Quy định hàng dệt may xuất khẩu sang EU phải ghi rõ thành phần sợi bằng tiếng nước nhập khẩu.', a:'TBT (Rào cản kỹ thuật)', ex:'Quy định về ghi nhãn sản phẩm → TBT.' },
+          { id:'t10', q:'Kiểm tra hàm lượng kháng sinh trong tôm đông lạnh nhập khẩu.', a:'SPS (Vệ sinh dịch tễ)', ex:'Đảm bảo an toàn thực phẩm cho sức khỏe con người → SPS.' },
+        ]
+      },
+      remedy: {
+        opts: ['Chống bán phá giá', 'Chống trợ cấp', 'Tự vệ thương mại', 'Chưa đủ điều kiện áp dụng'],
+        items: [
+          { id:'r1', q:'Thép nước X bán sang VN thấp hơn giá nội địa nước X là 18%, khiến ngành thép VN thiệt hại đáng kể (có quan hệ nhân quả).', a:'Chống bán phá giá', ex:'Biên độ phá giá 18% (≥ 2%) + thiệt hại đáng kể + nhân quả.' },
+          { id:'r2', q:'Chính phủ nước Y hỗ trợ tài chính trực tiếp cho DN XK đường với biên độ trợ cấp 4,5%, gây thiệt hại đáng kể cho ngành đường VN.', a:'Chống trợ cấp', ex:'Biên độ trợ cấp 4,5% (≥ 1%) + thiệt hại đáng kể + nhân quả.' },
+          { id:'r3', q:'Lượng phân bón nhập khẩu từ MỌI quốc gia tăng đột biến 200% trong 1 năm (không có bán phá giá hay trợ cấp), đe dọa thiệt hại nghiêm trọng.', a:'Tự vệ thương mại', ex:'NK tăng đột biến + thiệt hại nghiêm trọng + nhân quả, áp dụng chung cho mọi nước.' },
+          { id:'r4', q:'Biên độ bán phá giá xác định được là 1,5% dù ngành nội địa đang khó khăn.', a:'Chưa đủ điều kiện áp dụng', ex:'Biên độ phá giá dưới ngưỡng tối thiểu 2% (de minimis) nên không đủ điều kiện áp thuế CBPG!' },
+          { id:'r5', q:'Phát hiện nước ngoài trợ cấp cho sản phẩm A nhưng biên độ trợ cấp chỉ 0,7%.', a:'Chưa đủ điều kiện áp dụng', ex:'Biên độ trợ cấp dưới ngưỡng tối thiểu 1% nên chưa đủ điều kiện áp thuế CTC!' },
+          { id:'r6', q:'Lượng NK tăng vọt từ nhiều nước nhưng DN trong nước đang bị lỗ nặng do quản trị yếu kém, không chứng minh được nhân quả từ NK.', a:'Chưa đủ điều kiện áp dụng', ex:'Thiếu điều kiện bắt buộc thứ 3: mối quan hệ nhân quả!' },
+          { id:'r7', q:'Mỹ điều tra 1 mặt hàng vì nước XK bán thấp hơn chi phí SX (nền kinh tế phi thị trường được so với nước thứ 3) biên độ 35%, gây thiệt hại đáng kể.', a:'Chống bán phá giá', ex:'Đúng định nghĩa Slide 97: với nền KTTT chưa được công nhận, dùng giá nước thứ 3 tương tự để tính biên độ phá giá!' },
+          { id:'r8', q:'Áp dụng hạn ngạch tạm thời đối với tất cả nguồn NK thép không phân biệt xuất xứ để ngành nội địa có thời gian tái cơ cấu.', a:'Tự vệ thương mại', ex:'Chỉ tự vệ mới áp dụng không phân biệt đối xử với mọi nguồn nhập khẩu.' },
+        ]
+      },
+      essay: [
+        { q: '1. Tại sao nói lý thuyết của Adam Smith là bước tiến vượt bậc so với Chủ nghĩa trọng thương, nhưng vẫn có hạn chế lớn?', ans: '• Bước tiến: Bác bỏ quan điểm vàng bạc là của cải duy nhất & trò chơi tổng bằng 0. Chứng minh TMQT dựa trên LTTĐ giúp phân bổ nguồn lực hiệu quả, sản lượng TG tăng, <strong>cả 2 nước đều có lợi</strong>.<br>• Hạn chế: Không giải thích được TMQT khi 1 nước có LTTĐ ở <strong>tất cả các mặt hàng</strong> (như VD Mỹ–Anh về Thép & Gạo ở Slide 22).' },
+        { q: '2. Phân biệt sự khác nhau giữa "Dồi dào yếu tố sản xuất" và "Thâm dụng yếu tố sản xuất" trong mô hình Heckscher–Ohlin?', ans: '• <strong>Dồi dào (mô tả quốc gia):</strong> Tỷ lệ nguồn lực sẵn có tương đối giữa 2 nước — VD VN dồi dào L nếu <code>(K/L)<sub>VN</sub> &lt; (K/L)<sub>Mỹ</sub></code>.<br>• <strong>Thâm dụng (mô tả sản phẩm):</strong> Hàm lượng sử dụng tương đối trong sản xuất — VD Dệt may thâm dụng L nếu dùng nhiều L/K hơn Ô tô.<br>→ Nước dồi dào L sẽ XK sản phẩm thâm dụng L!' },
+        { q: '3. Theo định lý H–O–S, khi Việt Nam (dồi dào L) mở cửa thương mại với Mỹ (dồi dào K), ai được lợi và ai chịu thiệt?', ans: '• Ở <strong>Việt Nam</strong>: Cầu L tăng, cầu K giảm → tiền lương <code>w</code> tăng, lãi suất <code>r</code> giảm → <strong>Người lao động (yếu tố dồi dào) ĐƯỢC LỢI</strong>, chủ vốn (yếu tố khan hiếm) thiệt.<br>• Ở <strong>Mỹ</strong>: Cầu K tăng, cầu L giảm → <code>r</code> tăng, <code>w</code> giảm → <strong>Chủ vốn ĐƯỢC LỢI</strong>, người lao động (kỹ năng phổ thông) thiệt.' },
+        { q: '4. Tại sao khi có lạm phát, thuế quan giá trị (%) bảo vệ sản xuất trong nước tốt hơn thuế quan số lượng ($/đv)?', ans: 'Vì thuế số lượng cố định bằng tiền ($/sp), nên khi giá hàng nhập khẩu tăng do lạm phát, tỷ lệ bảo hộ tương đương <code>AVE = (t / P) × 100%</code> bị <strong>giảm mạnh</strong> (như VD đồng hồ $100 → $200 ở Slide 65–66). Thuế giá trị (%) tự động tăng tiền thuế theo giá → giữ nguyên tỷ lệ bảo hộ!' },
+        { q: '5. So sánh ngắn gọn điểm giống & khác nhau giữa Thuế quan và Hạn ngạch nhập khẩu?', ans: '• <strong>Giống:</strong> Đều hạn chế NK, đẩy giá nội địa tăng, có lợi cho nhà SX nội địa, thiệt người tiêu dùng, gây mất không xã hội.<br>• <strong>Khác:</strong> Thuế quan điều tiết qua <em>giá</em> và chắc chắn mang lại doanh thu <code>c</code> cho Chính phủ. Hạn ngạch khống chế cứng <em>số lượng</em>, phần chênh lệch giá (tương đương <code>c</code>) gọi là <em>đặc lợi hạn ngạch</em> — có thể rơi vào tay DN NK/XK nếu không đấu giá giấy phép!' },
+        { q: '6. Tại sao nói "Các hàng rào phi thuế quan hiện nay đang trở thành hình thức bảo hộ trá hình"? Liên hệ CBAM, EUDR.', ans: 'Thuế quan toàn cầu đã giảm nhiều qua WTO & FTA, nên nhiều nước chuyển sang dùng TBT, SPS, tiêu chuẩn môi trường/carbon (<strong>CBAM</strong> của EU), truy xuất nguồn gốc chống phá rừng (<strong>EUDR</strong>). Dù mang mục tiêu chính đáng (sức khỏe, môi trường), chúng tạo chi phí tuân thủ rất cao và khó khăn cho các nước đang phát triển.' },
+      ]
+    };
+
+    let currentCaseCat = 'gats';
+    function switchCase(cat) {
+      currentCaseCat = cat;
+      document.querySelectorAll('[data-case]').forEach(b => b.classList.toggle('active', b.dataset.case === cat));
+      renderCases(cat);
+    }
+    function renderCases(cat) {
+      const wrap = document.getElementById('cases-container');
+      if (cat === 'essay') {
+        wrap.innerHTML = CASE_DATA.essay.map(it => `
+          <details class="card">
+            <summary class="p-4 flex items-center justify-between gap-2 font-semibold text-sm">
+              <span>${it.q}</span><span class="chev text-[var(--muted-foreground)]">▾</span>
+            </summary>
+            <div class="px-4 pb-4 pt-2 border-t border-[var(--card-border)] text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${it.ans}</div>
+          </details>
+        `).join('');
+        return;
+      }
+      const group = CASE_DATA[cat];
+      wrap.innerHTML = group.items.map((it, idx) => {
+        const chosen = state.caseAnswers[it.id];
+        const isDone = !!chosen;
+        const isRight = chosen === it.a;
+        return `<div class="card p-4 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="text-sm font-medium"><span class="badge badge-pri mr-1.5">${idx + 1}</span>${it.q}</div>
+            ${isDone ? `<span class="badge ${isRight?'badge-ok':'badge-err'}">${isRight?'Đúng':'Sai'}</span>` : ''}
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${group.opts.map(opt => {
+              let cls = 'btn btn-secondary !py-1.5 !px-3 !text-xs';
+              if (isDone) {
+                if (opt === it.a) cls = 'btn !py-1.5 !px-3 !text-xs border-[var(--success)] text-[var(--success)] bg-[var(--content)]';
+                else if (opt === chosen) cls = 'btn !py-1.5 !px-3 !text-xs border-[var(--error)] text-[var(--error)] bg-[var(--content)]';
+              }
+              return `<button class="${cls}" onclick="pickCase('${it.id}', '${opt.replace(/'/g,"\\'")}')">${opt}</button>`;
+            }).join('')}
+          </div>
+          ${isDone ? `<div class="soft-box p-2.5 text-xs text-[var(--muted-foreground)]">💡 <strong>Giải thích:</strong> ${it.ex}</div>` : ''}
+        </div>`;
+      }).join('');
+    }
+    function pickCase(id, val) {
+      const catObj = CASE_DATA[currentCaseCat];
+      const item = catObj.items.find(x => x.id === id);
+      if (!state.caseAnswers[id]) bumpStats(val === item.a);
+      state.caseAnswers[id] = val;
+      saveState();
+      renderCases(currentCaseCat);
+    }
+
+    // ==================== TAB 6: 40 MCQ QUIZ BANK ====================
+    const QUIZ = [
+      // overview (6)
+      { id:1, cat:'overview', q:'Hình thức quan hệ kinh tế quốc tế nào xuất hiện sớm nhất trong lịch sử?', opts:['Đầu tư quốc tế','Thương mại quốc tế','Di chuyển lao động','Hợp tác khoa học'], a:1, ex:'Thương mại quốc tế là hình thức QHKTQT xuất hiện sớm nhất (Slide 6).' },
+      { id:2, cat:'overview', q:'Thương mại quốc tế KHÁC thương mại nội địa chủ yếu ở yếu tố nào sau đây?', opts:['Có sử dụng hợp đồng mua bán','Xuyên biên giới, khác tiền tệ, chịu thuế quan/hải quan và luật lệ khác nhau','Chỉ giao dịch hàng hóa hữu hình','Không có rủi ro thanh toán'], a:1, ex:'Khác biệt cốt lõi là phạm vi xuyên biên giới, đồng tiền thanh toán, rào cản thuế/luật và độ cơ động YTSX.' },
+      { id:3, cat:'overview', q:'Việc một sinh viên Việt Nam đi du học tại Úc thuộc phương thức cung cấp dịch vụ nào của GATS?', opts:['Mode 1','Mode 2','Mode 3','Mode 4'], a:1, ex:'Người tiêu dùng ra nước ngoài sử dụng dịch vụ = Mode 2 (Tiêu dùng ngoài lãnh thổ).' },
+      { id:4, cat:'overview', q:'Một công ty phần mềm Việt Nam xuất khẩu dịch vụ lập trình qua mạng internet cho khách hàng tại Nhật thuộc:', opts:['Mode 1','Mode 2','Mode 3','Mode 4'], a:0, ex:'Cung cấp qua biên giới (Mode 1): chỉ dịch vụ di chuyển qua biên giới.' },
+      { id:5, cat:'overview', q:'Ngân hàng nước ngoài mở chi nhánh tại TP.HCM thuộc phương thức nào?', opts:['Mode 1','Mode 2','Mode 3','Mode 4'], a:2, ex:'Mode 3: Hiện diện thương mại (commercial presence).' },
+      { id:6, cat:'overview', q:'Chuyên gia kỹ thuật Nhật sang Việt Nam lắp đặt máy móc 3 tháng thuộc phương thức nào?', opts:['Mode 1','Mode 2','Mode 3','Mode 4'], a:3, ex:'Mode 4: Hiện diện thể nhân (movement of natural persons).' },
+      // theory (12)
+      { id:7, cat:'theory', q:'Chủ nghĩa trọng thương coi thương mại quốc tế là:', opts:['Trò chơi có tổng lợi ích dương','Trò chơi có tổng lợi ích bằng 0','Cách phân bổ nguồn lực tối ưu','Sự trao đổi không cần Nhà nước can thiệp'], a:1, ex:'Trọng thương cho rằng 1 nước giàu lên chỉ nhờ sự mất mát của nước khác (zero-sum game).' },
+      { id:8, cat:'theory', q:'Tác phẩm "Kho báu của nước Anh nhờ thương mại" (1664) là của ai?', opts:['Adam Smith','David Ricardo','Thomas Mun','Eli Heckscher'], a:2, ex:'Thomas Mun là đại diện tiêu biểu của Chủ nghĩa trọng thương (Slide 12).' },
+      { id:9, cat:'theory', q:'Theo Adam Smith, một quốc gia có lợi thế tuyệt đối khi:', opts:['Có nhiều vàng bạc nhất','Có năng suất cao hơn hoặc chi phí lao động thấp hơn nước khác ở mặt hàng đó','Có đường PPF cong lõm','Dồi dào vốn hơn lao động'], a:1, ex:'LTTĐ = sản xuất hiệu quả hơn tuyệt đối (năng suất cao hơn / chi phí LĐ thấp hơn).' },
+      { id:10, cat:'theory', q:'Giả định nào sau đây KHÔNG thuộc mô hình Adam Smith & David Ricardo?', opts:['Mô hình 2 quốc gia – 2 hàng hóa','Lao động là yếu tố sản xuất duy nhất','Chi phí vận chuyển bằng 0','Chi phí cơ hội tăng dần'], a:3, ex:'CPCH tăng dần là ở mô hình tân cổ điển (PPF cong lõm) và H–O; Smith & Ricardo có CPCH cố định.' },
+      { id:11, cat:'theory', q:'Nếu 1 giờ LĐ: Mỹ tạo 10 thép hoặc 30 gạo; Anh tạo 1 thép hoặc 20 gạo. Theo David Ricardo:', opts:['Không xảy ra thương mại','Mỹ LTSS cả 2 mặt hàng','Mỹ LTSS thép, Anh LTSS gạo','Mỹ LTSS gạo, Anh LTSS thép'], a:2, ex:'Tỷ số Mỹ/Anh: Thép = 10/1 = 10 lần; Gạo = 30/20 = 1,5 lần → Mỹ LTSS thép, Anh LTSS gạo!' },
+      { id:12, cat:'theory', q:'Từ số liệu câu 11, khoảng tỷ lệ trao đổi cùng có lợi cho 1 tấn thép là:', opts:['0,5 đến 1 tấn gạo','1 đến 3 tấn gạo','3 đến 20 tấn gạo','10 đến 30 tấn gạo'], a:2, ex:'CPCH 1 thép: Mỹ = 30/10 = 3 gạo; Anh = 20/1 = 20 gạo → khoảng có lợi: 3 < P_thép < 20.' },
+      { id:13, cat:'theory', q:'Theo Gottfried Haberler, đường giới hạn khả năng sản xuất (PPF) là đường thẳng khi:', opts:['Chi phí cơ hội tăng dần','Chi phí cơ hội giảm dần','Chi phí cơ hội cố định','Có sự can thiệp của Chính phủ'], a:2, ex:'CPCH không đổi → độ dốc PPF không đổi → PPF là đường thẳng (Slide 34).' },
+      { id:14, cat:'theory', q:'Điểm nằm BÊN TRONG đường PPF biểu thị điều gì?', opts:['Hiệu quả tối ưu','Không thể đạt được dù có TMQT','Sử dụng chưa hết / kém hiệu quả nguồn lực','Tiêu dùng nhờ TMQT'], a:2, ex:'Điểm A nằm trong PPF = còn nguồn lực dư thừa hoặc phân bổ kém hiệu quả.' },
+      { id:15, cat:'theory', q:'Điểm mới quan trọng của mô hình Heckscher–Ohlin so với Ricardo là:', opts:['Chỉ có 1 yếu tố sản xuất là lao động','Chuyên môn hóa hoàn toàn','Chuyên môn hóa KHÔNG hoàn toàn và giải thích bằng độ dồi dào tương đối của L, K','Coi TM là tổng bằng 0'], a:2, ex:'H–O (2×2×2) dùng PPF cong lõm + CIC → CMH không hoàn toàn, dựa trên mức độ dồi dào & thâm dụng YTSX.' },
+      { id:16, cat:'theory', q:'Trong mô hình H–O, quốc gia dồi dào lao động sẽ:', opts:['Xuất khẩu hàng thâm dụng vốn','Xuất khẩu hàng thâm dụng lao động','Chỉ nhập khẩu hàng thâm dụng lao động','Không tham gia thương mại'], a:1, ex:'Nước dồi dào yếu tố nào sẽ XK hàng hóa thâm dụng yếu tố đó.' },
+      { id:17, cat:'theory', q:'Theo định lý H–O–S, khi một nước dồi dào vốn (K) mở cửa TMQT tự do:', opts:['Cả w và r đều giảm','Lãi suất (r) tăng và tiền lương (w) giảm','Tiền lương (w) tăng và lãi suất (r) giảm','Giá yếu tố sản xuất không đổi'], a:1, ex:'Mở cửa làm tăng cầu K (yếu tố dồi dào) → r tăng; giảm cầu L (yếu tố khan hiếm) → w giảm.' },
+      { id:18, cat:'theory', q:'Đường cong bàng quan đại chúng (CIC) trong đồ thị H–O đại diện cho yếu tố nào?', opts:['Yếu tố cung (năng lực SX)','Yếu tố cầu (sở thích tiêu dùng xã hội)','Doanh thu thuế Chính phủ','Lượng nhập khẩu'], a:1, ex:'PPF đại diện cho cung, CIC đại diện cho cầu/mức độ thỏa mãn tiêu dùng của cả xã hội.' },
+      // tariff (8)
+      { id:19, cat:'tariff', q:'Đánh thuế $5 cho mỗi kg thịt bò nhập khẩu là loại thuế quan nào?', opts:['Thuế giá trị','Thuế số lượng (tuyệt đối)','Thuế hỗn hợp','Thuế xuất khẩu'], a:1, ex:'Đánh theo số tiền cố định trên mỗi đơn vị hàng hóa là thuế số lượng (Specific tariff).' },
+      { id:20, cat:'tariff', q:'Một sản phẩm nhập khẩu giá $20, thuế số lượng là $4/sp. Mức AVE bằng:', opts:['5%','16%','20%','25%'], a:2, ex:'AVE = (4 / 20) × 100% = 20%.' },
+      { id:21, cat:'tariff', q:'Trong bối cảnh lạm phát tăng cao, loại thuế nào bảo vệ sản xuất nội địa ổn định hơn?', opts:['Thuế số lượng','Thuế giá trị (%)','Cả hai mất tác dụng như nhau','Thuế quá cảnh'], a:1, ex:'Thuế giá trị (%) tự động tăng tiền thuế theo giá; thuế số lượng bị "xói mòn" tỷ lệ AVE.' },
+      { id:22, cat:'tariff', q:'Theo thứ tự thông thường trong cam kết WTO, mức thuế nào CAO NHẤT?', opts:['Thuế ưu đãi (Preferential/FTA)','Thuế MFN áp dụng','Thuế trần ràng buộc (Bound)','Ba mức luôn bằng nhau'], a:2, ex:'Thông thường: Bound (trần) ≥ MFN Applied ≥ Preferential (ưu đãi).' },
+      { id:23, cat:'tariff', q:'Trong đồ thị thuế quan nước nhỏ, vùng b + d biểu diễn:', opts:['Doanh thu Chính phủ','Thặng dư sản xuất tăng thêm','Khoản mất không xã hội (Deadweight loss)','Thặng dư tiêu dùng tăng thêm'], a:2, ex:'b = lệch lạc sản xuất, d = lệch lạc tiêu dùng → WL = −(b + d).' },
+      { id:24, cat:'tariff', q:'Khi một NƯỚC NHỎ áp dụng thuế quan nhập khẩu, đối tượng nào bị THIỆT?', opts:['Nhà sản xuất nội địa','Chính phủ','Người tiêu dùng và toàn bộ nền kinh tế','Chỉ doanh nghiệp xuất khẩu'], a:2, ex:'NSX (+a) và CP (+c) lợi; người tiêu dùng (−a−b−c−d) và tổng phúc lợi cả nước (−b−d) bị thiệt.' },
+      { id:25, cat:'tariff', q:'"Thuế gà" (Chicken Tax) nổi tiếng từ thập niên 1960 do Mỹ áp mức thuế 25% lên mặt hàng nào?', opts:['Thịt gà đông lạnh','Xe tải nhẹ thương mại nhập khẩu','Ô tô điện','Sữa và bơ'], a:1, ex:'Slide 76: Mỹ đánh 25% lên xe tải nhẹ thương mại nhập khẩu để trả đũa châu Âu đánh thuế gà Mỹ!' },
+      { id:26, cat:'tariff', q:'Thay đổi thặng dư sản xuất (ΔPS) sau khi đánh thuế nhập khẩu là phần diện tích:', opts:['Chỉ vùng a','Vùng c','Vùng a + b','Vùng b + d'], a:0, ex:'Nhà sản xuất hưởng lợi thêm đúng bằng hình thang a = ((S1+S2)/2)×t.' },
+      // ntm (10)
+      { id:27, cat:'ntm', q:'Điểm khác biệt cốt lõi nhất giữa Hạn ngạch NK và Thuế quan là:', opts:['Hạn ngạch không làm tăng giá nội địa','Hạn ngạch giới hạn cứng số lượng và chênh lệch giá không chắc về ngân sách CP','Thuế quan bị WTO cấm hoàn toàn','Hạn ngạch luôn có lợi cho người tiêu dùng'], a:1, ex:'Chênh lệch giá của hạn ngạch (quota rent) có thể thuộc về DN/nước XK tùy cách phân bổ giấy phép.' },
+      { id:28, cat:'ntm', q:'Hạn ngạch thuế quan (TRQ) có đặc điểm:', opts:['Cấm nhập khẩu hoàn toàn','Mức thuế thấp trong hạn ngạch và rất cao ngoài hạn ngạch','Không giới hạn số lượng ở mức thuế thấp','Chỉ áp dụng cho dịch vụ'], a:1, ex:'VD Slide 81: Muối 0% trong hạn ngạch, 60% ngoài hạn ngạch.' },
+      { id:29, cat:'ntm', q:'OPEC là ví dụ điển hình của công cụ phi thuế quan nào?', opts:['VER','Các-ten quốc tế','Mua sắm chính phủ','Trợ cấp xuất khẩu'], a:1, ex:'OPEC là các-ten quốc tế của các nước xuất khẩu dầu mỏ.' },
+      { id:30, cat:'ntm', q:'Hạn chế xuất khẩu tự nguyện (VER) là biện pháp do ai đặt ra?', opts:['Nước nhập khẩu cấm hoàn toàn','Nước xuất khẩu "tự nguyện" giới hạn lượng XK (thường do sức ép nước NK)','Liên hợp quốc bắt buộc','Tòa án thương mại quốc tế'], a:1, ex:'VER = Voluntary Export Restraint.' },
+      { id:31, cat:'ntm', q:'Đạo luật "Buy American Act" ưu tiên hàng nội địa là ví dụ của công cụ:', opts:['Thuế quan hỗn hợp','Mua sắm Chính phủ','Tự vệ thương mại','Các-ten quốc tế'], a:1, ex:'Slide 87: Mua sắm Chính phủ (Government Procurement).' },
+      { id:32, cat:'ntm', q:'Yêu cầu về nhãn mác, bao bì, kích thước và thiết kế vật lý sản phẩm thuộc hiệp định nào?', opts:['SPS','TBT','GATS','TRIPS'], a:1, ex:'TBT = Technical Barriers to Trade (rào cản kỹ thuật).' },
+      { id:33, cat:'ntm', q:'Biện pháp nào sau đây thuộc phạm vi SPS?', opts:['Quy định phích cắm điện 3 chấu','Yêu cầu ghi thành phần dinh dưỡng','Cấm nhập khẩu gia cầm từ vùng có dịch cúm H5N1','Quy định kích cỡ hộp carton'], a:2, ex:'Bảo vệ sức khỏe/tính mạng con người và động thực vật trước dịch bệnh → SPS.' },
+      { id:34, cat:'ntm', q:'Để áp dụng thuế chống bán phá giá, biên độ phá giá tối thiểu phải là:', opts:['≥ 0,5%','≥ 1%','≥ 2%','≥ 5%'], a:2, ex:'Chống bán phá giá: ≥ 2%; Chống trợ cấp: ≥ 1%.' },
+      { id:35, cat:'ntm', q:'Để áp dụng thuế chống trợ cấp, biên độ trợ cấp tối thiểu phải là:', opts:['≥ 0,5%','≥ 1%','≥ 2%','≥ 10%'], a:1, ex:'Điều kiện chống trợ cấp: biên độ trợ cấp ≥ 1% (Slide 99).' },
+      { id:36, cat:'ntm', q:'Biện pháp phòng vệ thương mại nào KHÔNG xuất phát từ hành vi cạnh tranh không lành mạnh?', opts:['Chống bán phá giá','Chống trợ cấp','Tự vệ thương mại','Cả 3 đều do cạnh tranh không lành mạnh'], a:2, ex:'Tự vệ áp dụng khi NK tăng đột biến gây/đe dọa thiệt hại nghiêm trọng, và áp dụng cho mọi nguồn NK.' },
+      // trend (4)
+      { id:37, cat:'trend', q:'Theo thống kê WTO (2024), nhóm mặt hàng chiếm tỷ trọng lớn nhất trong TM hàng hóa toàn cầu là:', opts:['Nông sản','Nhiên liệu & khoáng sản','Hàng công nghiệp chế tạo (Manufactures)','Khoáng sản thô'], a:2, ex:'Slide 108: Manufactures chiếm tới 65% tổng TM hàng hóa toàn cầu!' },
+      { id:38, cat:'trend', q:'Năm 2025, thương mại dịch vụ toàn cầu chiếm khoảng bao nhiêu % tổng TM toàn cầu (theo slide)?', opts:['10,2%','18,5%','26,4%','45,0%'], a:2, ex:'Slide 107: ~18.310 tỷ USD, chiếm khoảng 26,4% tổng TM toàn cầu.' },
+      { id:39, cat:'trend', q:'Cơ chế CBAM của EU liên quan trực tiếp đến xu hướng nào của TMQT hiện đại?', opts:['Thuế quan số lượng truyền thống','Thương mại xanh & rào cản môi trường (carbon)','Hạn chế xuất khẩu tự nguyện','Chủ nghĩa trọng thương cổ điển'], a:1, ex:'CBAM (cơ chế điều chỉnh biên giới carbon) và EUDR (chống phá rừng) là rào cản xanh/phi thuế quan mới.' },
+      { id:40, cat:'trend', q:'Năm 2025, Việt Nam đứng thứ mấy thế giới về xuất khẩu và nhập khẩu hàng hóa (Slide 110–111)?', opts:['#10 XK và #12 NK','#18 XK và #20 NK','#25 XK và #25 NK','#5 XK và #8 NK'], a:1, ex:'Việt Nam vươn lên #18 thế giới về XK hàng hóa (2025) và giữ vị trí #20 về NK hàng hóa.' },
+    ];
+
+    function getVisibleQuiz() {
+      const cat = document.getElementById('quiz-filter').value;
+      if (state.quizSubset && state.quizSubset.length > 0) {
+        return QUIZ.filter(q => state.quizSubset.includes(q.id));
+      }
+      return cat === 'all' ? QUIZ : QUIZ.filter(q => q.cat === cat);
+    }
+    function startMockExam() {
+      const shuffled = [...QUIZ].sort(() => Math.random() - 0.5).slice(0, 20).map(q => q.id);
+      shuffled.forEach(id => delete state.quizAnswers[id]);
+      state.quizSubset = shuffled;
+      document.getElementById('quiz-filter').value = 'all';
+      saveState();
+      renderQuiz();
+    }
+    function resetQuizAnswers() {
+      state.quizSubset = null;
+      const cat = document.getElementById('quiz-filter').value;
+      const target = cat === 'all' ? QUIZ : QUIZ.filter(q => q.cat === cat);
+      target.forEach(q => delete state.quizAnswers[q.id]);
+      saveState();
+      renderQuiz();
+    }
+    function retryWrongQuiz() {
+      const wrongIds = getVisibleQuiz().filter(q => state.quizAnswers[q.id] !== undefined && state.quizAnswers[q.id] !== q.a).map(q => q.id);
+      if (!wrongIds.length) return;
+      wrongIds.forEach(id => delete state.quizAnswers[id]);
+      state.quizSubset = wrongIds;
+      saveState();
+      renderQuiz();
+    }
+    function renderQuiz() {
+      const list = getVisibleQuiz();
+      const answered = list.filter(q => state.quizAnswers[q.id] !== undefined).length;
+      const correct = list.filter(q => state.quizAnswers[q.id] === q.a).length;
+      const wrong = answered - correct;
+      document.getElementById('quiz-score-text').textContent = `${state.quizSubset ? 'Chế độ luyện tập lọc • ' : ''}Đã trả lời: ${answered} / ${list.length} • Đúng: ${correct} (${answered ? Math.round(correct/answered*100) : 0}%)`;
+      document.getElementById('btn-retry-wrong').classList.toggle('hidden', wrong === 0);
+
+      document.getElementById('quiz-list').innerHTML = list.map((q, idx) => {
+        const chosen = state.quizAnswers[q.id];
+        const done = chosen !== undefined;
+        const letters = ['A', 'B', 'C', 'D'];
+        return `<div class="card p-4 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="text-sm font-medium"><span class="badge mr-1.5 tabular">Câu ${idx + 1}</span>${q.q}</div>
+            ${done ? `<span class="badge ${chosen===q.a?'badge-ok':'badge-err'}">${chosen===q.a?'✓ Đúng':'✗ Sai'}</span>` : ''}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.opts.map((opt, oi) => {
+              let cls = 'text-left p-2.5 rounded-lg border text-xs sm:text-sm cursor-pointer transition border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]';
+              if (done) {
+                if (oi === q.a) cls = 'text-left p-2.5 rounded-lg border text-xs sm:text-sm font-semibold border-[var(--success)] text-[var(--success)] bg-[var(--content)]';
+                else if (oi === chosen) cls = 'text-left p-2.5 rounded-lg border text-xs sm:text-sm border-[var(--error)] text-[var(--error)] bg-[var(--content)]';
+              }
+              return `<button class="${cls}" onclick="answerQuiz(${q.id}, ${oi})"><strong>${letters[oi]}.</strong> ${opt}</button>`;
+            }).join('')}
+          </div>
+          ${done ? `<div class="soft-box p-2.5 text-xs text-[var(--muted-foreground)]">💡 ${q.ex}</div>` : ''}
+        </div>`;
+      }).join('');
+    }
+    function answerQuiz(qid, oi) {
+      if (state.quizAnswers[qid] === undefined) {
+        const q = QUIZ.find(x => x.id === qid);
+        bumpStats(oi === q.a);
+      }
+      state.quizAnswers[qid] = oi;
+      saveState();
+      renderQuiz();
+    }
+
+    
+    function toggleTheme() {
+      const dark = document.documentElement.classList.toggle("dark");
+      try { localStorage.setItem("qhktqt_ch2_theme", dark ? "dark" : "light"); } catch(e) {}
+      document.getElementById("theme-toggle").textContent = dark ? "☀️" : "🌙";
+    }
+    (function initTheme() {
+      let pref = null;
+      try { pref = localStorage.getItem("qhktqt_ch2_theme"); } catch(e) {}
+      const dark = pref ? pref === "dark" : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      if (dark) { document.documentElement.classList.add("dark"); document.getElementById("theme-toggle").textContent = "☀️"; }
+    })();
+    // ==================== INIT ====================
+    saveState();
+    renderWtoChart();
+    updateTariffLab();
+    updatePpfLab();
+    loadAdvPreset('smith');
+    loadPpfExPreset('slide');
+    loadTariffExPreset('easy');
+    loadAvePreset('beef');
+    renderCases('gats');
+    renderQuiz();
+  </script>
+</body>
+</html>
